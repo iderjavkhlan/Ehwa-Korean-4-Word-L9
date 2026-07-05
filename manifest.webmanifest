@@ -1,0 +1,16 @@
+{
+  "name": "이화한국어 4급 제9과 어휘",
+  "short_name": "4급 9과",
+  "description": "이화한국어 4급 제9과 단어 학습 (한국어-몽골어, 발음 듣기 지원)",
+  "lang": "mn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f4f8",
+  "theme_color": "#d97706",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

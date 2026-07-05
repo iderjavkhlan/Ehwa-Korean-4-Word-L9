@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>이화한국어 4급 어휘 — 제9과</title>
+<meta name="theme-color" content="#d97706">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="4급 어휘">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f4f8;--surf:#ffffff;--surf2:#f8fafc;--surf3:#edf2f7;
+  --brd:#d1dbe8;--brd2:#a0b4cc;
+  --acc:#2563eb;--acc2:#d97706;--acc3:#d97706;--acc4:#d97706;--acc5:#7c3aed;
+  --txt:#1e293b;--muted:#64748b;--muted2:#94a3b8;
+  --r:14px;--r2:10px;
+  --shadow:0 2px 8px rgba(0,0,0,0.08);--shadow2:0 4px 16px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--surf);border-bottom:1px solid var(--brd);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:var(--shadow)}
+.logo{font-size:14px;font-weight:700;color:var(--acc)}
+.logo span{color:var(--muted);font-size:11px;font-weight:400;display:block;margin-top:1px}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-txt{font-size:11px;color:var(--muted);white-space:nowrap}
+.pbar{width:72px;height:3px;background:var(--brd);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+.tabs{background:var(--surf);border-bottom:1px solid var(--brd);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:12px 14px;font-size:12px;font-weight:500;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:inherit}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.stats{display:flex;background:var(--surf);border-bottom:1px solid var(--brd)}
+.st{flex:1;text-align:center;padding:9px 4px;border-right:1px solid var(--brd)}
+.st:last-child{border:none}
+.sn{font-size:17px;font-weight:700}
+.sl{font-size:10px;color:var(--muted);margin-top:1px}
+.main{flex:1;padding:16px;display:flex;flex-direction:column;align-items:center}
+/* FLASHCARD */
+#pg-card{width:100%;max-width:460px}
+.fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.fc-cnt-wrap{display:flex;align-items:center;gap:6px}
+#fc-num-input{width:54px;padding:5px 8px;font-size:13px;font-weight:600;border:1.5px solid var(--brd);border-radius:8px;background:var(--surf2);color:var(--acc);font-family:inherit;text-align:center;outline:none;-moz-appearance:textfield;box-shadow:var(--shadow)}
+#fc-num-input::-webkit-outer-spin-button,#fc-num-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#fc-num-input:focus{border-color:var(--acc)}
+.fc-cnt{font-size:12px;color:var(--muted)}
+.fc-filters{display:flex;gap:5px;flex-wrap:wrap}
+.fc-set{font-size:11px;padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fc-set.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.fc-search-wrap{position:relative;width:100%;margin-bottom:14px}
+.fc-search{width:100%;padding:10px 36px 10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;outline:none;box-shadow:var(--shadow)}
+.fc-search:focus{border-color:var(--acc)}
+.fc-search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted2);font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;display:none}
+.fc-search-clear.on{display:block}
+.fc-empty-msg{text-align:center;padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc-empty-ico{font-size:48px}
+.fc-empty-txt{font-size:16px;font-weight:600;color:var(--muted)}
+.fc-empty-sub{font-size:12px;color:var(--muted2)}
+.scene{width:100%;perspective:1200px;margin-bottom:16px}
+.card{width:100%;min-height:320px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer;border-radius:var(--r)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;border:1.5px solid var(--brd);box-shadow:var(--shadow2)}
+.front{background:linear-gradient(145deg,#ffffff,#f0f6ff);border-color:#bdd4f0}
+.back{background:linear-gradient(145deg,#f0fdf8,#e8f5f0);border-color:#a0dcc8;transform:rotateY(180deg)}
+.fc-hint{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-weight:600}
+.fc-word{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:600;color:var(--acc);text-align:center;line-height:1.3;margin-bottom:6px}
+.fc-pos{font-size:12px;color:var(--muted);margin-bottom:4px}
+.spk{border:none;background:transparent;cursor:pointer;font-size:14px;line-height:1;padding:3px 5px;border-radius:7px;color:var(--acc);transition:background .15s;vertical-align:middle}
+.spk:hover{background:var(--surf3)}
+.spk:active{transform:scale(.9)}
+.spk-lg{font-size:22px;padding:6px 10px;border:1.5px solid var(--brd);background:var(--surf);box-shadow:var(--shadow);margin-top:10px}
+.spk-lg:hover{background:#fffbeb;border-color:var(--acc)}
+.fill-spk{font-size:12px;font-weight:600;border:1.5px solid var(--brd);background:var(--surf2);padding:7px 12px;border-radius:8px;margin-bottom:10px}
+.fill-spk:hover{background:#fffbeb;border-color:var(--acc)}
+.fc-tap{font-size:11px;color:var(--muted2);margin-top:18px}
+.bk-mong{font-size:19px;font-weight:700;color:var(--acc2);text-align:center;margin-bottom:10px;line-height:1.4}
+.bk-hanja{font-size:12px;color:var(--muted);margin-bottom:8px;text-align:left;line-height:2;padding:8px 12px;background:var(--surf3);border-radius:8px;width:100%;border:1px solid var(--brd)}
+.bk-kdef{font-size:12px;color:var(--acc);text-align:center;margin-bottom:8px;font-weight:500}
+.bk-ex{font-size:12px;color:var(--muted);text-align:left;line-height:1.0;border-top:1px solid var(--brd);padding-top:10px;margin-top:6px;width:100%;display:flex;flex-direction:column;gap:8px}
+.ex-sent-item{display:flex;gap:7px;align-items:flex-start;font-style:italic;line-height:1.65}
+.ex-sent-num{font-size:10px;font-weight:700;color:var(--acc4);flex-shrink:0;margin-top:3px;letter-spacing:.03em}
+.ex-sent-txt{font-size:12px;color:var(--muted);line-height:1.65}
+.ex-sent-txt .hl{color:var(--acc);font-weight:700;font-style:normal;background:rgba(37,99,235,0.08);padding:1px 3px;border-radius:3px}
+.fc-btns{display:flex;gap:10px;width:100%;justify-content:center;margin-bottom:12px}
+.ab{flex:1;max-width:130px;padding:12px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s;box-shadow:var(--shadow)}
+.ab:active{transform:scale(.96)}
+.ab sub{font-size:10px;opacity:.7;font-weight:400}
+.a-no{background:#fffbeb;color:var(--acc3);border:1.5px solid #fca5a5}
+.a-sk{background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);max-width:72px}
+.a-ok{background:#f0fdf4;color:var(--acc2);border:1.5px solid #86efac}
+.fc-nav{display:flex;gap:8px;justify-content:center}
+.nb{padding:8px 18px;border-radius:8px;border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500;box-shadow:var(--shadow)}
+.nb:hover{background:var(--surf3);border-color:var(--brd2)}
+.nb:disabled{opacity:.35;cursor:default}
+/* MC QUIZ */
+#pg-quiz{width:100%;max-width:460px}
+.qpbar{width:100%;height:4px;background:var(--brd);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.qpfill{height:100%;background:var(--acc5);border-radius:2px;transition:width .3s}
+.qbox{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:20px;margin-bottom:12px;text-align:center;box-shadow:var(--shadow)}
+.qlbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;font-weight:600}
+.qword{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;color:var(--acc);margin-bottom:4px;line-height:1.35}
+.qpos{font-size:12px;color:var(--muted)}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{padding:13px 16px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:13px;font-family:inherit;cursor:pointer;text-align:left;transition:all .15s;line-height:1.4;box-shadow:var(--shadow)}
+.qopt:hover:not(:disabled){border-color:var(--acc);background:#fffbeb}
+.qopt.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:600}
+.qopt.no{background:#fffbeb;border-color:var(--acc3);color:var(--acc3)}
+.qopt:disabled{cursor:default}
+.qexpl{margin-top:10px;padding:12px;background:var(--surf2);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7;display:none;border:1px solid var(--brd)}
+.qexpl.on{display:block}
+.qnext{margin-top:12px;width:100%;padding:12px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.qnext.on{display:block}
+/* FILL QUIZ */
+#pg-fill{width:100%;max-width:520px}
+.fill-prow{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fill-ptxt{font-size:12px;color:var(--muted)}
+.fill-score{font-size:12px;color:var(--acc2);font-weight:700}
+.fill-q{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.fill-meta{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fill-pos{font-size:11px;color:var(--acc);padding:3px 9px;border-radius:10px;border:1.5px solid #bdd4f0;background:#fffbeb;font-weight:600}
+.fill-cat-badge{font-size:11px;color:var(--acc4);padding:3px 9px;border-radius:10px;border:1.5px solid #fde68a;background:#fffbeb;font-weight:500}
+.fill-num{font-size:11px;color:var(--muted);margin-left:auto}
+.fill-sent{font-size:14px;line-height:2;color:var(--txt);margin-bottom:14px;word-break:keep-all}
+.fill-sent .blank{display:inline-block;min-width:70px;padding:2px 10px;border-bottom:2.5px solid var(--acc);color:var(--acc);font-weight:700;border-radius:4px 4px 0 0;transition:all .2s}
+.fill-sent .blank.rev{border-color:var(--acc2);color:var(--acc2);background:#f0fdf4}
+.fill-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fill-ch{padding:10px 12px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf2);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;text-align:center;transition:all .15s;line-height:1.4;font-weight:500}
+.fill-ch:hover:not(:disabled){border-color:var(--acc);background:#fffbeb}
+.fill-ch.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:700}
+.fill-ch.no{background:#fffbeb;border-color:var(--acc3);color:var(--acc3)}
+.fill-ch:disabled{cursor:default}
+.fill-hint{font-size:11px;color:var(--muted);padding:9px 12px;background:var(--surf2);border-radius:8px;margin-bottom:8px;line-height:1.65;display:none;border:1px solid var(--brd)}
+.fill-hint.on{display:block}
+.fill-nav{display:flex;gap:8px}
+.btn-hint{flex:1;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);font-size:12px;font-family:inherit;cursor:pointer;font-weight:500}
+.btn-hint:hover{background:var(--surf3)}
+.btn-fnext{flex:1;padding:11px;border-radius:var(--r2);background:var(--acc);color:#fff;border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.btn-fnext.on{display:block}
+.fill-restart{width:100%;padding:12px;border-radius:var(--r2);background:var(--surf2);color:var(--txt);border:1.5px solid var(--brd);font-size:13px;font-family:inherit;cursor:pointer;margin-top:10px;display:none;font-weight:500}
+.fill-restart.on{display:block}
+/* LIST */
+#pg-list{width:100%;max-width:520px}
+.srch{width:100%;padding:10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;margin-bottom:10px;outline:none;box-shadow:var(--shadow)}
+.srch:focus{border-color:var(--acc)}
+.frow{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fb{padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-size:11px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fb.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.wlist{display:flex;flex-direction:column;gap:7px}
+.wi{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);overflow:hidden;transition:all .15s;box-shadow:var(--shadow)}
+.wi:hover{border-color:var(--brd2)}
+.wi.known{border-left:4px solid var(--acc2)}
+.wi.unknown{border-left:4px solid var(--acc3)}
+.wi-head{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;cursor:pointer}
+.wi-wc{min-width:90px;flex-shrink:0}
+.wi-word{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;color:var(--acc);line-height:1.35}
+.wi-pos{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500}
+.wi-ic{flex:1}
+.wi-mong{font-size:13px;color:var(--acc2);font-weight:600;line-height:1.4}
+.wi-kdef{font-size:11px;color:var(--muted);margin-top:2px}
+.wi-st{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .15s;font-weight:700}
+.wi-st.known{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2)}
+.wi-st.unknown{background:#fffbeb;border-color:var(--acc3);color:var(--acc3)}
+.wi-body{display:none;padding:0 14px 14px}
+.wi.open .wi-body{display:block}
+.wi-hanja{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:2;padding:9px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--brd)}
+.ex-list{display:flex;flex-direction:column;gap:7px}
+.ex-item{background:var(--surf2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--acc4)}
+.ex-num{font-size:10px;color:var(--acc4);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.ex-sent{font-size:12px;color:var(--txt);line-height:1.7}
+/* DONE */
+.done{display:none;flex-direction:column;align-items:center;padding:40px 20px;text-align:center;gap:14px;width:100%}
+.done.on{display:flex}
+.done-ico{font-size:60px}
+.done-t{font-size:22px;font-weight:700;color:var(--acc2)}
+.done-s{font-size:13px;color:var(--muted);line-height:1.6;max-width:320px}
+.done-btn{padding:12px 32px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><div class="logo">이화한국어 4급 제9과<span>48 үг · 144 жишээ өгүүлбэр · 4급 어휘</span></div></div>
+  <div class="prog-wrap">
+    <button id="installBtn" onclick="doInstall()" style="display:none;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border:none;border-radius:12px;padding:5px 10px;cursor:pointer;font-family:inherit">⬇ Суулгах</button>
+    <span class="prog-txt" id="prog-txt">0/48</span><div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="goTab('card',this)">🃏 Карт</button>
+  <button class="tab" onclick="goTab('quiz',this)">📝 MC тест</button>
+  <button class="tab" onclick="goTab('fill',this)">✍️ TOPIK тест</button>
+  <button class="tab" onclick="goTab('list',this)">📋 Жагсаалт</button>
+</div>
+<div class="stats">
+  <div class="st"><div class="sn" style="color:var(--acc)" id="s-all">48</div><div class="sl">Нийт</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc2)" id="s-kn">0</div><div class="sl">Мэдэх</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc3)" id="s-uk">0</div><div class="sl">Мэдэхгүй</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc4)" id="s-pct">0%</div><div class="sl">Явц</div></div>
+</div>
+<div class="main">
+<!-- CARD -->
+<div id="pg-card">
+  <div class="fc-top">
+    <div class="fc-cnt-wrap">
+      <input type="number" id="fc-num-input" min="1" placeholder="1" oninput="jumpToCard(this.value)">
+      <span class="fc-cnt" id="fc-cnt">/ 48</span>
+    </div>
+    <div class="fc-filters">
+      <button class="fc-set on" onclick="setDeck('all',this)">Бүгд</button>
+      <button class="fc-set" onclick="setDeck('s1',this)">어휘 ①</button>
+      <button class="fc-set" onclick="setDeck('s2',this)">어휘 ②</button>
+      <button class="fc-set" onclick="setDeck('uk',this)">Мэдэхгүй</button>
+    </div>
+  </div>
+  <div class="fc-search-wrap">
+    <input class="fc-search" type="text" id="fc-search" placeholder="🔍 Карт дотроос үг хайх... (예: 발효, 국보, аялал...)" oninput="fcSearch(this.value)">
+    <button class="fc-search-clear" id="fc-search-clear" onclick="clearFcSearch()">✕</button>
+  </div>
+  <div id="fc-empty" class="fc-empty-msg" style="display:none">
+    <div class="fc-empty-ico">📭</div>
+    <div class="fc-empty-txt" id="fc-empty-txt">Үг олдсонгүй</div>
+    <div class="fc-empty-sub">Шүүлтүүр эсвэл хайлтаа өөрчилнө үү</div>
+  </div>
+  <div class="scene"><div class="card" id="fc-card" onclick="flipCard()">
+    <div class="face front"><div class="fc-hint">Солонгос үг</div><div class="fc-word" id="fc-w"></div><div class="fc-pos" id="fc-p"></div><button class="spk spk-lg" id="fc-spk" onclick="speakWord(event)" aria-label="дуудлага сонсох">🔊</button><div class="fc-tap">👆 дарж орчуулга харах</div></div>
+    <div class="face back"><div class="fc-hint">Орчуулга</div><div class="bk-mong" id="bk-m"></div><div class="bk-hanja" id="bk-h"></div><div class="bk-kdef" id="bk-k"></div><div class="bk-ex" id="bk-e"></div></div>
+  </div></div>
+  <div class="fc-btns" id="fc-btns" style="display:none">
+    <button class="ab a-no" onclick="markFC(false)">✗<sub>Мэдэхгүй</sub></button>
+    <button class="ab a-sk" onclick="nextFC()">→<sub>Алгасах</sub></button>
+    <button class="ab a-ok" onclick="markFC(true)">✓<sub>Мэдэх</sub></button>
+  </div>
+  <div class="fc-nav" id="fc-nav">
+    <button class="nb" id="fc-prev" onclick="prevFC()">‹ Өмнөх</button>
+    <button class="nb" onclick="shuffleFC()">⇄ Холих</button>
+    <button class="nb" id="fc-next" onclick="nextFC()">Дараах ›</button>
+  </div>
+  <div class="done" id="fc-done"><div class="done-ico">🎉</div><div class="done-t">Дууслаа!</div><div class="done-s" id="fc-done-s"></div><button class="done-btn" onclick="restartFC()">Дахин эхлэх</button></div>
+</div>
+<!-- MC QUIZ -->
+<div id="pg-quiz" class="hidden">
+  <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+  <div class="qbox" id="qbox"><div class="qlbl">Монгол орчуулгыг сонго</div><div class="qword" id="q-w"></div><div class="qpos" id="q-p"></div><button class="spk spk-lg" onclick="speakQWord(event)" aria-label="дуудлага сонсох">🔊</button></div>
+  <div class="qopts" id="q-opts"></div>
+  <div class="qexpl" id="q-expl"></div>
+  <button class="qnext" id="q-next" onclick="qNext()">Дараах →</button>
+  <div class="done" id="q-done"><div class="done-ico">🏆</div><div class="done-t">MC тест дууслаа!</div><div class="done-s" id="q-done-s"></div><button class="done-btn" onclick="startQ()">Дахин тест өгөх</button></div>
+</div>
+<!-- FILL QUIZ -->
+<div id="pg-fill" class="hidden">
+  <div class="fill-prow"><span class="fill-ptxt" id="fill-ptxt">1 / 30</span><span class="fill-score" id="fill-sc">✓ 0 / 0</span></div>
+  <div class="fill-q" id="fill-q">
+    <div class="fill-meta" id="fill-meta"></div>
+    <button class="spk fill-spk" onclick="speakFillSent(event)" aria-label="өгүүлбэр сонсох">🔊 Өгүүлбэр сонсох</button>
+    <div class="fill-sent" id="fill-sent"></div>
+    <div class="fill-choices" id="fill-ch"></div>
+    <div class="fill-hint" id="fill-hint"></div>
+    <div class="fill-nav">
+      <button class="btn-hint" onclick="showHint()">💡 Тайлбар харах</button>
+      <button class="btn-fnext" id="fill-next" onclick="nextFill()" style="display:none">Дараах →</button>
+    </div>
+  </div>
+  <button class="fill-restart" id="fill-restart" onclick="startFill()">🔄 Дахин эхлэх</button>
+  <div class="done" id="fill-done"><div class="done-ico">🌟</div><div class="done-t">TOPIK тест дууслаа!</div><div class="done-s" id="fill-done-s"></div><button class="done-btn" onclick="startFill()">Дахин тест өгөх</button></div>
+</div>
+<!-- LIST -->
+<div id="pg-list" class="hidden">
+  <input class="srch" type="text" placeholder="Үг хайх... (예: 발효, 국보, аялал...)" oninput="onSrch(this.value)">
+  <div class="frow">
+    <button class="fb on" onclick="listFilt('all',this)">Бүгд (48)</button>
+    <button class="fb" onclick="listFilt('known',this)">Мэдэх</button>
+    <button class="fb" onclick="listFilt('unknown',this)">Мэдэхгүй</button>
+    <button class="fb" onclick="listFilt('new',this)">Шинэ</button>
+    <button class="fb" onclick="listFilt('s1',this)">어휘 ①</button>
+    <button class="fb" onclick="listFilt('s2',this)">어휘 ②</button>
+  </div>
+  <div class="wlist" id="wlist"></div>
+  <button onclick="resetProgress()" style="width:100%;margin-top:16px;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--acc3);border:1.5px solid #fca5a5;font-size:12px;font-family:inherit;font-weight:600;cursor:pointer">🗑 Бүх дэвшлийг цэвэрлэх</button>
+</div>
+</div>
+<script>
+const VOCAB=[{"word": "망치다", "pos": "(동사)", "hanja": "고유어", "mongolian": "сүйтгэх, эвдэх, буруулах", "korean_def": "일을 잘못되게 하여 그르치다", "example": "실수로 일을 망치고 말았다.", "set": 3}, {"word": "쓸데없이", "pos": "(부사)", "hanja": "고유어", "mongolian": "дэмий, ашиггүйгээр, дэмий хоосон", "korean_def": "아무 쓸모나 필요가 없이", "example": "쓸데없이 걱정하지 마라.", "set": 3}, {"word": "반론", "pos": "(명사)", "hanja": "反(돌이킬 반)=эсрэг\n論(논할 론)=санал", "mongolian": "эсрэг үзэл, няцаалт", "korean_def": "남의 주장에 맞서서 반대하는 의견", "example": "그 주장에 반론을 제기했다.", "set": 3}, {"word": "동사하다", "pos": "(동사)", "hanja": "凍(얼 동)=хөлдөх\n死(죽을 사)=үхэх", "mongolian": "хөлдөж үхэх, даарч үхэх", "korean_def": "추위로 얼어 죽다", "example": "갈 곳 없는 이들이 동사하지 않도록 도왔다.", "set": 3}, {"word": "군것질", "pos": "(명사)", "hanja": "고유어", "mongolian": "хачир зууш идэх, амттан зажлах", "korean_def": "끼니 외에 과자나 군음식을 먹는 일", "example": "군것질을 줄이니 건강해졌다.", "set": 3}, {"word": "금세", "pos": "(부사)", "hanja": "고유어 (=금시에)", "mongolian": "тэр даруй, тун удахгүй, шууд", "korean_def": "지금 바로. 아주 빨리", "example": "소문이 금세 퍼졌다.", "set": 3}, {"word": "결식아동", "pos": "(명사)", "hanja": "缺(이지러질 결)=дутах\n食(밥 식)=хоол\n兒(아이 아)=хүүхэд\n童(아이 동)=хүүхэд", "mongolian": "хоол хүнс дутагдалтай хүүхэд", "korean_def": "끼니를 거르는 아이", "example": "결식아동을 돕는 급식 사업이 있다.", "set": 3}, {"word": "소년 소녀 가장", "pos": "(명사)", "hanja": "少(적을 소)=бага\n年(해 년)=нас\n少(적을 소)=бага\n女(여자 녀)=охин\n家(집 가)=гэр\n長(길 장)=тэргүүн", "mongolian": "гэр бүлээ авч явдаг бага насны хүүхэд", "korean_def": "어린 나이에 집안을 이끄는 아이", "example": "소년 소녀 가장을 위한 후원이 이어졌다.", "set": 3}, {"word": "모금", "pos": "(명사)", "hanja": "募(모을 모)=цуглуулах\n金(쇠 금)=мөнгө", "mongolian": "хандив цуглуулах", "korean_def": "좋은 일에 쓰려고 돈을 모음", "example": "수재민을 돕기 위한 모금을 시작했다.", "set": 3}, {"word": "바자회", "pos": "(명사)", "hanja": "外(bazaar)+會(모일 회)=цугларалт", "mongolian": "буяны худалдаа (базар)", "korean_def": "자선을 위해 물건을 파는 행사", "example": "학교에서 바자회를 열었다.", "set": 3}, {"word": "자선", "pos": "(명사)", "hanja": "慈(사랑 자)=энэрэл\n善(착할 선)=буян", "mongolian": "буян, өглөг, тусламж", "korean_def": "어려운 사람을 돕는 착한 일", "example": "자선 단체에 성금을 냈다.", "set": 3}, {"word": "구호품", "pos": "(명사)", "hanja": "救(구원할 구)=аврах\n護(도울 호)=туслах\n品(물건 품)=бараа", "mongolian": "тусламжийн бараа, буяны эд зүйл", "korean_def": "어려운 사람을 돕기 위해 보내는 물품", "example": "수재민에게 구호품을 전달했다.", "set": 3}, {"word": "고사하고", "pos": "(표현)", "hanja": "固(굳을 고)=бат\n辭(말씀 사)=татгалзах  ('~은 고사하고' 꼴로 쓰임)", "mongolian": "… гэж бүү хэл, …ч гэсэн (‘~은 고사하고’)", "korean_def": "어떤 것은 말할 것도 없고. ~은 커녕", "example": "칭찬은 고사하고 비난만 받았다.", "set": 3}, {"word": "홍수", "pos": "(명사)", "hanja": "洪(넓을 홍)=их\n水(물 수)=ус", "mongolian": "үер, усны гамшиг", "korean_def": "비가 많이 와서 물이 넘쳐 흐르는 것", "example": "폭우로 홍수가 났다.", "set": 3}, {"word": "마음이 굴뚝같다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "сэтгэл яаралцах — маш их хүсэх", "korean_def": "무엇을 몹시 하고 싶어 하다", "example": "당장 쉬고 싶은 마음이 굴뚝같다.", "set": 3}, {"word": "수익금", "pos": "(명사)", "hanja": "收(거둘 수)=олох\n益(더할 익)=ашиг\n金(쇠 금)=мөнгө", "mongolian": "орлого, олсон мөнгө (ашиг)", "korean_def": "장사나 행사로 얻은 이익 돈", "example": "공연 수익금을 전액 기부했다.", "set": 3}, {"word": "기증", "pos": "(명사)", "hanja": "寄(부칠 기)=илгээх\n贈(줄 증)=бэлэглэх", "mongolian": "хандивлах, бэлэглэн өгөх (үнэ төлбөргүй)", "korean_def": "대가 없이 물건을 내어 줌", "example": "도서관에 책을 기증했다.", "set": 3}, {"word": "짜다", "pos": "(동사)", "hanja": "고유어  ※'짜다'는 여러 뜻이 있음(여기서는 '계획·일정을 짜다')", "mongolian": "(төлөвлөгөө, хуваарь) зохион байгуулах, зохиох", "korean_def": "계획이나 일정 등을 얽어 만들다", "example": "계획을 꼼꼼히 짜고 실행했다.", "set": 3}, {"word": "불량 청소년", "pos": "(명사)", "hanja": "不(아닐 불)=буруу\n良(어질 량)=сайн\n靑(푸를 청)=залуу\n少(적을 소)=бага\n年(해 년)=нас", "mongolian": "зан авир муутай өсвөр насныхан", "korean_def": "행실이 좋지 못한 청소년", "example": "불량 청소년을 선도하는 활동을 했다.", "set": 3}, {"word": "은둔형 외톨이", "pos": "(명사)", "hanja": "隱(숨을 은)=нуугдах\n遁(달아날 둔)=зайлах  (+외톨이=ганцаардагч)", "mongolian": "гадагш гардаггүй ганцаардагч (хикикомори)", "korean_def": "집에만 틀어박혀 사회와 어울리지 않는 사람", "example": "은둔형 외톨이가 사회 문제로 떠올랐다.", "set": 3}, {"word": "비혼모", "pos": "(명사)", "hanja": "非(아닐 비)=бус\n婚(혼인할 혼)=гэрлэлт\n母(어미 모)=эх", "mongolian": "гэрлээгүй ганц бие эх", "korean_def": "결혼하지 않고 아이를 키우는 어머니", "example": "비혼모를 위한 지원 제도가 마련됐다.", "set": 3}, {"word": "희망차다", "pos": "(형용사)", "hanja": "希(바랄 희)=найдвар\n望(바랄 망)=хүсэл  (+차다=дүүрэн)", "mongolian": "найдвараар дүүрэн, ирээдүйтэй", "korean_def": "희망에 가득 차 있다", "example": "새해를 희망차게 시작했다.", "set": 3}, {"word": "절실하다", "pos": "(형용사)", "hanja": "切(끊을 절)=яаралтай\n實(열매 실)=бодит", "mongolian": "тулгамдсан, яаралтай хэрэгцээтэй, чухал", "korean_def": "매우 필요하고 절박하다", "example": "도움의 손길이 절실하다.", "set": 3}, {"word": "수상하다", "pos": "(형용사)", "hanja": "殊(다를 수)=өөр\n常(항상 상)=энгийн  ※'수상(受賞, шагнал авах)'과 다른 단어", "mongolian": "сэжигтэй, эргэлзээтэй, хачирхалтай", "korean_def": "언행이나 차림새가 이상하여 의심스럽다", "example": "수상한 사람이 주변을 서성거렸다.", "set": 3}, {"word": "화재 현장", "pos": "(명사)", "hanja": "火(불 화)=гал\n災(재앙 재)=гамшиг\n現(나타날 현)=одоо\n場(마당 장)=газар", "mongolian": "галын дүрэлзсэн газар (гал түймэр)", "korean_def": "불이 난 곳", "example": "소방관이 화재 현장으로 달려갔다.", "set": 4}, {"word": "거액", "pos": "(명사)", "hanja": "巨(클 거)=асар\n額(이마 액)=дүн", "mongolian": "асар их мөнгө, том дүн", "korean_def": "아주 많은 액수의 돈", "example": "한 시민이 거액을 기부했다.", "set": 4}, {"word": "소속사", "pos": "(명사)", "hanja": "所(바 소)=газар\n屬(무리 속)=харьяалагдах\n社(모일 사)=компани", "mongolian": "харьяалагддаг компани (агентлаг)", "korean_def": "사람이 딸려 있는 회사", "example": "그 배우의 소속사가 입장을 냈다.", "set": 4}, {"word": "자금난", "pos": "(명사)", "hanja": "資(재물 자)=хөрөнгө\n金(쇠 금)=мөнгө\n難(어려울 난)=хүндрэл", "mongolian": "санхүүгийн хүндрэл, мөнгөний хомсдол", "korean_def": "돈이 부족해 겪는 어려움", "example": "작은 회사가 자금난에 빠졌다.", "set": 4}, {"word": "흔쾌히", "pos": "(부사)", "hanja": "欣(기쁠 흔)=баяр\n快(쾌할 쾌)=таатай", "mongolian": "дуртайяа, баяртайгаар, эргэлзэлгүй", "korean_def": "기쁘고 시원스럽게", "example": "그는 부탁을 흔쾌히 들어주었다.", "set": 4}, {"word": "경비원", "pos": "(명사)", "hanja": "警(경계할 경)=хамгаалах\n備(갖출 비)=бэлэн\n員(인원 원)=ажилтан", "mongolian": "харуул, хамгаалагч", "korean_def": "건물이나 시설을 지키는 사람", "example": "아파트 경비원이 친절하다.", "set": 4}, {"word": "악취", "pos": "(명사)", "hanja": "惡(악할 악)=муу\n臭(냄새 취)=үнэр", "mongolian": "эвгүй үнэр, өмхий үнэр", "korean_def": "나쁘고 역겨운 냄새", "example": "쓰레기에서 악취가 심했다.", "set": 4}, {"word": "왕래", "pos": "(명사)", "hanja": "往(갈 왕)=явах\n來(올 래)=ирэх", "mongolian": "ирж очих, харилцаа холбоо", "korean_def": "가고 오고 함. 서로 오감", "example": "이웃과 왕래가 잦다.", "set": 4}, {"word": "현주소", "pos": "(명사)", "hanja": "現(나타날 현)=одоо\n住(살 주)=амьдрах\n所(바 소)=газар", "mongolian": "одоогийн хаяг; (зүйрлэл) өнөөгийн байдал", "korean_def": "현재 살고 있는 곳; 지금의 형편", "example": "서류에 현주소를 적었다.", "set": 4}, {"word": "팔을 걷어붙이다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "ханцуй шамлах — идэвхтэй оролцох, зүтгэх", "korean_def": "어떤 일에 적극적으로 나서다", "example": "그는 팔을 걷어붙이고 일을 도왔다.", "set": 4}, {"word": "훈훈하다", "pos": "(형용사)", "hanja": "고유어", "mongolian": "дулаахан, сэтгэл дулаацам", "korean_def": "날씨나 마음이 은근히 따뜻하다", "example": "훈훈한 미담이 사람들의 마음을 녹였다.", "set": 4}, {"word": "산업화", "pos": "(명사)", "hanja": "産(낳을 산)=үйлдвэр\n業(업 업)=аж ахуй\n化(될 화)=болох", "mongolian": "аж үйлдвэржилт", "korean_def": "산업이 발달하여 사회가 바뀌는 일", "example": "산업화로 도시가 빠르게 성장했다.", "set": 4}, {"word": "분업화", "pos": "(명사)", "hanja": "分(나눌 분)=хуваах\n業(업 업)=ажил\n化(될 화)=болох", "mongolian": "хөдөлмөрийн хуваарь, ажлыг хуваан гүйцэтгэх", "korean_def": "일을 나누어 맡아 하게 되는 일", "example": "공장에서 분업화가 이루어졌다.", "set": 4}, {"word": "무관하다", "pos": "(형용사)", "hanja": "無(없을 무)=үгүй\n關(관계할 관)=холбоо", "mongolian": "хамааралгүй, холбоогүй", "korean_def": "서로 아무 관계가 없다", "example": "그 일은 나와 무관하다.", "set": 4}, {"word": "친분", "pos": "(명사)", "hanja": "親(친할 친)=дотно\n分(나눌 분)=харилцаа", "mongolian": "дотно харилцаа, найрсаг холбоо", "korean_def": "서로 친하게 지내는 정", "example": "오래전부터 친분이 두터웠다.", "set": 4}, {"word": "익명", "pos": "(명사)", "hanja": "匿(숨길 익)=нуух\n名(이름 명)=нэр", "mongolian": "нэрээ нууцалсан, нэргүй", "korean_def": "이름을 밝히지 않음", "example": "익명으로 성금을 보냈다.", "set": 4}, {"word": "색안경을 끼고 보다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "өнгөт шил зүүж харах — өрөөсгөл, урьдач үзэлтэйгээр харах", "korean_def": "선입견이나 편견을 가지고 대하다", "example": "그를 색안경을 끼고 보는 사람이 있었다.", "set": 4}, {"word": "발 벗고 나서다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "хөл нүцгэлэн урагшлах — идэвхтэй тусалж оролцох", "korean_def": "어떤 일에 적극적으로 나서서 돕다", "example": "어려운 이웃을 위해 발 벗고 나서는 사람들이 있다.", "set": 4}, {"word": "귀를 기울이다", "pos": "(관용구)", "hanja": "고유어 (관용구)", "mongolian": "чих тавих — анхааралтай сонсох", "korean_def": "남의 말이나 소리에 관심을 갖고 주의 깊게 듣다", "example": "작은 목소리에도 귀를 기울이는 태도가 필요하다.", "set": 4}, {"word": "저물다", "pos": "(동사)", "hanja": "고유어", "mongolian": "үдэшлэх, харанхуйлах; (жил) дуусах", "korean_def": "해가 져서 어두워지다. 한 해나 계절이 끝나 가다", "example": "해가 저물어 어두워졌다.", "set": 4}, {"word": "삽", "pos": "(명사)", "hanja": "고유어", "mongolian": "хүрз", "korean_def": "흙을 파거나 뜨는 데 쓰는 도구", "example": "삽으로 땅을 팠다.", "set": 4}, {"word": "쭈그리다", "pos": "(동사)", "hanja": "고유어", "mongolian": "сууж бөхийх, тахийж суух", "korean_def": "몸을 잔뜩 굽혀 작게 만들다", "example": "그는 길가에 쭈그리고 앉았다.", "set": 4}, {"word": "자루", "pos": "(명사)", "hanja": "고유어  ※'자루'는 부대(уут) 또는 손잡이 뜻이 있음(여기서는 부대)", "mongolian": "уут, шуудай (эсвэл бариул)", "korean_def": "물건을 담는 큰 주머니", "example": "곡식을 자루에 가득 담았다.", "set": 4}, {"word": "샛강", "pos": "(명사)", "hanja": "고유어", "mongolian": "салаа гол, жижиг горхи", "korean_def": "큰 강에서 갈라져 나온 작은 강", "example": "샛강에서 물고기를 잡았다.", "set": 4}];
+const SENTS={"망치다": ["실수로 일을 망치고 말았다.", "분위기를 망치는 행동은 삼가자.", "작은 실수가 전체를 망치기도 한다."], "쓸데없이": ["쓸데없이 걱정하지 마라.", "쓸데없이 돈을 낭비했다.", "쓸데없이 시간을 끌지 말자."], "반론": ["그 주장에 반론을 제기했다.", "반론이 만만치 않았다.", "반론을 펴며 자기 의견을 밝혔다."], "동사하다": ["갈 곳 없는 이들이 동사하지 않도록 도왔다.", "한파에 노숙자가 동사할 위험이 있다.", "길 잃은 짐승이 동사하고 말았다."], "군것질": ["군것질을 줄이니 건강해졌다.", "아이가 군것질을 좋아한다.", "군것질 대신 과일을 먹었다."], "금세": ["소문이 금세 퍼졌다.", "약을 먹으니 금세 나았다.", "날씨가 금세 흐려졌다."], "결식아동": ["결식아동을 돕는 급식 사업이 있다.", "결식아동에게 도시락을 나눠 주었다.", "결식아동 문제에 관심이 모였다."], "소년 소녀 가장": ["소년 소녀 가장을 위한 후원이 이어졌다.", "소년 소녀 가장이 씩씩하게 살아간다.", "소년 소녀 가장에게 장학금을 전했다."], "모금": ["수재민을 돕기 위한 모금을 시작했다.", "길거리에서 모금 활동을 벌였다.", "모금으로 많은 돈이 모였다."], "바자회": ["학교에서 바자회를 열었다.", "바자회 수익금을 기부했다.", "바자회에 쓸 물건을 모았다."], "자선": ["자선 단체에 성금을 냈다.", "자선 공연으로 기금을 마련했다.", "작은 자선이 큰 힘이 된다."], "구호품": ["수재민에게 구호품을 전달했다.", "구호품에 담요와 식량이 포함됐다.", "구호품을 트럭에 실어 보냈다."], "고사하고": ["칭찬은 고사하고 비난만 받았다.", "휴식은 고사하고 밥 먹을 시간도 없었다.", "이익은 고사하고 본전도 못 건졌다."], "홍수": ["폭우로 홍수가 났다.", "홍수로 마을이 물에 잠겼다.", "홍수 피해를 입은 지역을 도왔다."], "마음이 굴뚝같다": ["당장 쉬고 싶은 마음이 굴뚝같다.", "가고 싶은 마음이 굴뚝같았다.", "돕고 싶은 마음이 굴뚝같지만 형편이 안 됐다."], "수익금": ["공연 수익금을 전액 기부했다.", "바자회 수익금이 제법 컸다.", "수익금으로 이웃을 도왔다."], "기증": ["도서관에 책을 기증했다.", "장기 기증에 서명한 사람이 늘었다.", "그림 한 점을 미술관에 기증했다."], "짜다": ["계획을 꼼꼼히 짜고 실행했다.", "여행 일정을 짜는 데 시간이 걸렸다.", "예산을 알맞게 짜서 지출을 줄였다."], "불량 청소년": ["불량 청소년을 선도하는 활동을 했다.", "불량 청소년도 관심과 사랑이 필요하다.", "불량 청소년이라 낙인찍지 말아야 한다."], "은둔형 외톨이": ["은둔형 외톨이가 사회 문제로 떠올랐다.", "은둔형 외톨이를 돕는 상담이 필요하다.", "그는 한동안 은둔형 외톨이로 지냈다."], "비혼모": ["비혼모를 위한 지원 제도가 마련됐다.", "비혼모에 대한 편견이 줄고 있다.", "비혼모도 당당하게 아이를 키운다."], "희망차다": ["새해를 희망차게 시작했다.", "그의 목소리는 희망차고 밝았다.", "아이들의 표정이 희망차다."], "절실하다": ["도움의 손길이 절실하다.", "그에게는 지금 일자리가 절실했다.", "절실한 마음으로 기도했다."], "수상하다": ["수상한 사람이 주변을 서성거렸다.", "행동이 수상해 신고했다.", "수상한 냄새가 나서 확인했다."], "화재 현장": ["소방관이 화재 현장으로 달려갔다.", "화재 현장에서 사람들을 구조했다.", "화재 현장은 순식간에 아수라장이 됐다."], "거액": ["한 시민이 거액을 기부했다.", "거액의 성금이 모였다.", "이름을 밝히지 않고 거액을 냈다."], "소속사": ["그 배우의 소속사가 입장을 냈다.", "소속사와 계약을 새로 맺었다.", "소속사가 봉사 활동을 지원했다."], "자금난": ["작은 회사가 자금난에 빠졌다.", "자금난으로 사업을 접을 뻔했다.", "자금난을 이겨 내려 애썼다."], "흔쾌히": ["그는 부탁을 흔쾌히 들어주었다.", "흔쾌히 봉사에 나섰다.", "흔쾌히 기부금을 내놓았다."], "경비원": ["아파트 경비원이 친절하다.", "경비원이 밤새 건물을 지켰다.", "경비원에게 감사 인사를 전했다."], "악취": ["쓰레기에서 악취가 심했다.", "악취 때문에 창문을 닫았다.", "하수구에서 악취가 풍겼다."], "왕래": ["이웃과 왕래가 잦다.", "두 나라 사이에 왕래가 늘었다.", "한동안 왕래가 뜸했다."], "현주소": ["서류에 현주소를 적었다.", "우리 사회의 현주소를 돌아보았다.", "현주소가 바뀌어 다시 등록했다."], "팔을 걷어붙이다": ["그는 팔을 걷어붙이고 일을 도왔다.", "이웃들이 팔을 걷어붙이고 나섰다.", "봉사에 팔을 걷어붙이는 사람이 많았다."], "훈훈하다": ["훈훈한 미담이 사람들의 마음을 녹였다.", "방 안이 훈훈하게 데워졌다.", "작은 나눔이 훈훈하게 느껴졌다."], "산업화": ["산업화로 도시가 빠르게 성장했다.", "산업화 과정에서 여러 문제가 생겼다.", "산업화 이후 생활이 크게 달라졌다."], "분업화": ["공장에서 분업화가 이루어졌다.", "분업화로 생산 효율이 높아졌다.", "분업화된 작업 방식을 도입했다."], "무관하다": ["그 일은 나와 무관하다.", "성별과 무관하게 기회를 주었다.", "나이와 무관한 우정을 나눴다."], "친분": ["오래전부터 친분이 두터웠다.", "일을 하며 친분을 쌓았다.", "친분이 있어 부탁하기 편했다."], "익명": ["익명으로 성금을 보냈다.", "익명의 기부가 이어졌다.", "익명을 요구한 시민이 있었다."], "색안경을 끼고 보다": ["그를 색안경을 끼고 보는 사람이 있었다.", "색안경을 끼고 보지 말고 있는 그대로 봐라.", "편견으로 색안경을 끼고 보고 판단했다."], "발 벗고 나서다": ["어려운 이웃을 위해 발 벗고 나서는 사람들이 있다.", "그는 궂은일에도 발 벗고 나서서 도왔다.", "모두가 발 벗고 나서고 나서야 일이 풀렸다."], "귀를 기울이다": ["작은 목소리에도 귀를 기울이는 태도가 필요하다.", "그는 남의 말에 귀를 기울이고 공감했다.", "아이의 고민에 귀를 기울이며 들어 주었다."], "저물다": ["해가 저물어 어두워졌다.", "한 해가 저물고 새해가 다가왔다.", "날이 저물기 전에 서둘렀다."], "삽": ["삽으로 땅을 팠다.", "삽 한 자루를 챙겨 나갔다.", "쌓인 눈을 삽으로 치웠다."], "쭈그리다": ["그는 길가에 쭈그리고 앉았다.", "아이가 쭈그리고 앉아 개미를 구경했다.", "오래 쭈그리고 있으면 다리가 저리다."], "자루": ["곡식을 자루에 가득 담았다.", "무거운 자루를 어깨에 멨다.", "빈 자루 몇 개를 준비했다."], "샛강": ["샛강에서 물고기를 잡았다.", "샛강 물이 맑게 흘렀다.", "샛강을 따라 산책을 했다."]};
+const FILL_RAW=[{"w": "망치다", "p": "(동사)", "cat": "verb", "m": "сүйтгэх, эвдэх, буруулах", "k": "일을 잘못되게 하여 그르치다", "s": "실수로 일을 망치고 말았다.", "n": 1, "d": ["동사하다", "마음이 굴뚝같다", "짜다"]}, {"w": "망치다", "p": "(동사)", "cat": "verb", "m": "сүйтгэх, эвдэх, буруулах", "k": "일을 잘못되게 하여 그르치다", "s": "분위기를 망치는 행동은 삼가자.", "n": 2, "d": ["동사하다", "마음이 굴뚝같다", "짜다"]}, {"w": "망치다", "p": "(동사)", "cat": "verb", "m": "сүйтгэх, эвдэх, буруулах", "k": "일을 잘못되게 하여 그르치다", "s": "작은 실수가 전체를 망치기도 한다.", "n": 3, "d": ["동사하다", "마음이 굴뚝같다", "짜다"]}, {"w": "쓸데없이", "p": "(부사)", "cat": "adv", "m": "дэмий, ашиггүйгээр, дэмий хоосон", "k": "아무 쓸모나 필요가 없이", "s": "쓸데없이 걱정하지 마라.", "n": 1, "d": ["고사하고", "흔쾌히", "금세"]}, {"w": "쓸데없이", "p": "(부사)", "cat": "adv", "m": "дэмий, ашиггүйгээр, дэмий хоосон", "k": "아무 쓸모나 필요가 없이", "s": "쓸데없이 돈을 낭비했다.", "n": 2, "d": ["고사하고", "흔쾌히", "금세"]}, {"w": "쓸데없이", "p": "(부사)", "cat": "adv", "m": "дэмий, ашиггүйгээр, дэмий хоосон", "k": "아무 쓸모나 필요가 없이", "s": "쓸데없이 시간을 끌지 말자.", "n": 3, "d": ["고사하고", "흔쾌히", "금세"]}, {"w": "반론", "p": "(명사)", "cat": "noun", "m": "эсрэг үзэл, няцаалт", "k": "남의 주장에 맞서서 반대하는 의견", "s": "그 주장에 반론을 제기했다.", "n": 1, "d": ["소년 소녀 가장", "모금", "바자회"]}, {"w": "반론", "p": "(명사)", "cat": "noun", "m": "эсрэг үзэл, няцаалт", "k": "남의 주장에 맞서서 반대하는 의견", "s": "반론이 만만치 않았다.", "n": 2, "d": ["소년 소녀 가장", "모금", "바자회"]}, {"w": "반론", "p": "(명사)", "cat": "noun", "m": "эсрэг үзэл, няцаалт", "k": "남의 주장에 맞서서 반대하는 의견", "s": "반론을 펴며 자기 의견을 밝혔다.", "n": 3, "d": ["소년 소녀 가장", "모금", "바자회"]}, {"w": "동사하다", "p": "(동사)", "cat": "verb", "m": "хөлдөж үхэх, даарч үхэх", "k": "추위로 얼어 죽다", "s": "갈 곳 없는 이들이 동사하지 않도록 도왔다.", "n": 1, "d": ["팔을 걷어붙이다", "색안경을 끼고 보다", "발 벗고 나서다"]}, {"w": "동사하다", "p": "(동사)", "cat": "verb", "m": "хөлдөж үхэх, даарч үхэх", "k": "추위로 얼어 죽다", "s": "한파에 노숙자가 동사할 위험이 있다.", "n": 2, "d": ["팔을 걷어붙이다", "색안경을 끼고 보다", "발 벗고 나서다"]}, {"w": "동사하다", "p": "(동사)", "cat": "verb", "m": "хөлдөж үхэх, даарч үхэх", "k": "추위로 얼어 죽다", "s": "길 잃은 짐승이 동사하고 말았다.", "n": 3, "d": ["팔을 걷어붙이다", "색안경을 끼고 보다", "발 벗고 나서다"]}, {"w": "군것질", "p": "(명사)", "cat": "noun", "m": "хачир зууш идэх, амттан зажлах", "k": "끼니 외에 과자나 군음식을 먹는 일", "s": "군것질을 줄이니 건강해졌다.", "n": 1, "d": ["바자회", "자선", "구호품"]}, {"w": "군것질", "p": "(명사)", "cat": "noun", "m": "хачир зууш идэх, амттан зажлах", "k": "끼니 외에 과자나 군음식을 먹는 일", "s": "아이가 군것질을 좋아한다.", "n": 2, "d": ["바자회", "자선", "구호품"]}, {"w": "군것질", "p": "(명사)", "cat": "noun", "m": "хачир зууш идэх, амттан зажлах", "k": "끼니 외에 과자나 군음식을 먹는 일", "s": "군것질 대신 과일을 먹었다.", "n": 3, "d": ["바자회", "자선", "구호품"]}, {"w": "금세", "p": "(부사)", "cat": "adv", "m": "тэр даруй, тун удахгүй, шууд", "k": "지금 바로. 아주 빨리", "s": "소문이 금세 퍼졌다.", "n": 1, "d": ["흔쾌히", "쓸데없이", "고사하고"]}, {"w": "금세", "p": "(부사)", "cat": "adv", "m": "тэр даруй, тун удахгүй, шууд", "k": "지금 바로. 아주 빨리", "s": "약을 먹으니 금세 나았다.", "n": 2, "d": ["흔쾌히", "쓸데없이", "고사하고"]}, {"w": "금세", "p": "(부사)", "cat": "adv", "m": "тэр даруй, тун удахгүй, шууд", "k": "지금 바로. 아주 빨리", "s": "날씨가 금세 흐려졌다.", "n": 3, "d": ["흔쾌히", "쓸데없이", "고사하고"]}, {"w": "결식아동", "p": "(명사)", "cat": "noun", "m": "хоол хүнс дутагдалтай хүүхэд", "k": "끼니를 거르는 아이", "s": "결식아동을 돕는 급식 사업이 있다.", "n": 1, "d": ["구호품", "홍수", "수익금"]}, {"w": "결식아동", "p": "(명사)", "cat": "noun", "m": "хоол хүнс дутагдалтай хүүхэд", "k": "끼니를 거르는 아이", "s": "결식아동에게 도시락을 나눠 주었다.", "n": 2, "d": ["구호품", "홍수", "수익금"]}, {"w": "결식아동", "p": "(명사)", "cat": "noun", "m": "хоол хүнс дутагдалтай хүүхэд", "k": "끼니를 거르는 아이", "s": "결식아동 문제에 관심이 모였다.", "n": 3, "d": ["구호품", "홍수", "수익금"]}, {"w": "소년 소녀 가장", "p": "(명사)", "cat": "noun", "m": "гэр бүлээ авч явдаг бага насны хүүхэд", "k": "어린 나이에 집안을 이끄는 아이", "s": "소년 소녀 가장을 위한 후원이 이어졌다.", "n": 1, "d": ["홍수", "수익금", "기증"]}, {"w": "소년 소녀 가장", "p": "(명사)", "cat": "noun", "m": "гэр бүлээ авч явдаг бага насны хүүхэд", "k": "어린 나이에 집안을 이끄는 아이", "s": "소년 소녀 가장이 씩씩하게 살아간다.", "n": 2, "d": ["홍수", "수익금", "기증"]}, {"w": "소년 소녀 가장", "p": "(명사)", "cat": "noun", "m": "гэр бүлээ авч явдаг бага насны хүүхэд", "k": "어린 나이에 집안을 이끄는 아이", "s": "소년 소녀 가장에게 장학금을 전했다.", "n": 3, "d": ["홍수", "수익금", "기증"]}, {"w": "모금", "p": "(명사)", "cat": "noun", "m": "хандив цуглуулах", "k": "좋은 일에 쓰려고 돈을 모음", "s": "수재민을 돕기 위한 모금을 시작했다.", "n": 1, "d": ["수익금", "기증", "불량 청소년"]}, {"w": "모금", "p": "(명사)", "cat": "noun", "m": "хандив цуглуулах", "k": "좋은 일에 쓰려고 돈을 모음", "s": "길거리에서 모금 활동을 벌였다.", "n": 2, "d": ["수익금", "기증", "불량 청소년"]}, {"w": "모금", "p": "(명사)", "cat": "noun", "m": "хандив цуглуулах", "k": "좋은 일에 쓰려고 돈을 모음", "s": "모금으로 많은 돈이 모였다.", "n": 3, "d": ["수익금", "기증", "불량 청소년"]}, {"w": "바자회", "p": "(명사)", "cat": "noun", "m": "буяны худалдаа (базар)", "k": "자선을 위해 물건을 파는 행사", "s": "학교에서 바자회를 열었다.", "n": 1, "d": ["기증", "불량 청소년", "은둔형 외톨이"]}, {"w": "바자회", "p": "(명사)", "cat": "noun", "m": "буяны худалдаа (базар)", "k": "자선을 위해 물건을 파는 행사", "s": "바자회 수익금을 기부했다.", "n": 2, "d": ["기증", "불량 청소년", "은둔형 외톨이"]}, {"w": "바자회", "p": "(명사)", "cat": "noun", "m": "буяны худалдаа (базар)", "k": "자선을 위해 물건을 파는 행사", "s": "바자회에 쓸 물건을 모았다.", "n": 3, "d": ["기증", "불량 청소년", "은둔형 외톨이"]}, {"w": "자선", "p": "(명사)", "cat": "noun", "m": "буян, өглөг, тусламж", "k": "어려운 사람을 돕는 착한 일", "s": "자선 단체에 성금을 냈다.", "n": 1, "d": ["불량 청소년", "은둔형 외톨이", "비혼모"]}, {"w": "자선", "p": "(명사)", "cat": "noun", "m": "буян, өглөг, тусламж", "k": "어려운 사람을 돕는 착한 일", "s": "자선 공연으로 기금을 마련했다.", "n": 2, "d": ["불량 청소년", "은둔형 외톨이", "비혼모"]}, {"w": "자선", "p": "(명사)", "cat": "noun", "m": "буян, өглөг, тусламж", "k": "어려운 사람을 돕는 착한 일", "s": "작은 자선이 큰 힘이 된다.", "n": 3, "d": ["불량 청소년", "은둔형 외톨이", "비혼모"]}, {"w": "구호품", "p": "(명사)", "cat": "noun", "m": "тусламжийн бараа, буяны эд зүйл", "k": "어려운 사람을 돕기 위해 보내는 물품", "s": "수재민에게 구호품을 전달했다.", "n": 1, "d": ["은둔형 외톨이", "비혼모", "화재 현장"]}, {"w": "구호품", "p": "(명사)", "cat": "noun", "m": "тусламжийн бараа, буяны эд зүйл", "k": "어려운 사람을 돕기 위해 보내는 물품", "s": "구호품에 담요와 식량이 포함됐다.", "n": 2, "d": ["은둔형 외톨이", "비혼모", "화재 현장"]}, {"w": "구호품", "p": "(명사)", "cat": "noun", "m": "тусламжийн бараа, буяны эд зүйл", "k": "어려운 사람을 돕기 위해 보내는 물품", "s": "구호품을 트럭에 실어 보냈다.", "n": 3, "d": ["은둔형 외톨이", "비혼모", "화재 현장"]}, {"w": "고사하고", "p": "(표현)", "cat": "adv", "m": "… гэж бүү хэл, …ч гэсэн (‘~은 고사하고’)", "k": "어떤 것은 말할 것도 없고. ~은 커녕", "s": "칭찬은 고사하고 비난만 받았다.", "n": 1, "d": ["쓸데없이", "금세", "흔쾌히"]}, {"w": "고사하고", "p": "(표현)", "cat": "adv", "m": "… гэж бүү хэл, …ч гэсэн (‘~은 고사하고’)", "k": "어떤 것은 말할 것도 없고. ~은 커녕", "s": "휴식은 고사하고 밥 먹을 시간도 없었다.", "n": 2, "d": ["쓸데없이", "금세", "흔쾌히"]}, {"w": "고사하고", "p": "(표현)", "cat": "adv", "m": "… гэж бүү хэл, …ч гэсэн (‘~은 고사하고’)", "k": "어떤 것은 말할 것도 없고. ~은 커녕", "s": "이익은 고사하고 본전도 못 건졌다.", "n": 3, "d": ["쓸데없이", "금세", "흔쾌히"]}, {"w": "홍수", "p": "(명사)", "cat": "noun", "m": "үер, усны гамшиг", "k": "비가 많이 와서 물이 넘쳐 흐르는 것", "s": "폭우로 홍수가 났다.", "n": 1, "d": ["화재 현장", "거액", "소속사"]}, {"w": "홍수", "p": "(명사)", "cat": "noun", "m": "үер, усны гамшиг", "k": "비가 많이 와서 물이 넘쳐 흐르는 것", "s": "홍수로 마을이 물에 잠겼다.", "n": 2, "d": ["화재 현장", "거액", "소속사"]}, {"w": "홍수", "p": "(명사)", "cat": "noun", "m": "үер, усны гамшиг", "k": "비가 많이 와서 물이 넘쳐 흐르는 것", "s": "홍수 피해를 입은 지역을 도왔다.", "n": 3, "d": ["화재 현장", "거액", "소속사"]}, {"w": "마음이 굴뚝같다", "p": "(관용구)", "cat": "verb", "m": "сэтгэл яаралцах — маш их хүсэх", "k": "무엇을 몹시 하고 싶어 하다", "s": "당장 쉬고 싶은 마음이 굴뚝같다.", "n": 1, "d": ["발 벗고 나서다", "귀를 기울이다", "저물다"]}, {"w": "마음이 굴뚝같다", "p": "(관용구)", "cat": "verb", "m": "сэтгэл яаралцах — маш их хүсэх", "k": "무엇을 몹시 하고 싶어 하다", "s": "가고 싶은 마음이 굴뚝같았다.", "n": 2, "d": ["발 벗고 나서다", "귀를 기울이다", "저물다"]}, {"w": "마음이 굴뚝같다", "p": "(관용구)", "cat": "verb", "m": "сэтгэл яаралцах — маш их хүсэх", "k": "무엇을 몹시 하고 싶어 하다", "s": "돕고 싶은 마음이 굴뚝같지만 형편이 안 됐다.", "n": 3, "d": ["발 벗고 나서다", "귀를 기울이다", "저물다"]}, {"w": "수익금", "p": "(명사)", "cat": "noun", "m": "орлого, олсон мөнгө (ашиг)", "k": "장사나 행사로 얻은 이익 돈", "s": "공연 수익금을 전액 기부했다.", "n": 1, "d": ["소속사", "자금난", "경비원"]}, {"w": "수익금", "p": "(명사)", "cat": "noun", "m": "орлого, олсон мөнгө (ашиг)", "k": "장사나 행사로 얻은 이익 돈", "s": "바자회 수익금이 제법 컸다.", "n": 2, "d": ["소속사", "자금난", "경비원"]}, {"w": "수익금", "p": "(명사)", "cat": "noun", "m": "орлого, олсон мөнгө (ашиг)", "k": "장사나 행사로 얻은 이익 돈", "s": "수익금으로 이웃을 도왔다.", "n": 3, "d": ["소속사", "자금난", "경비원"]}, {"w": "기증", "p": "(명사)", "cat": "noun", "m": "хандивлах, бэлэглэн өгөх (үнэ төлбөргүй)", "k": "대가 없이 물건을 내어 줌", "s": "도서관에 책을 기증했다.", "n": 1, "d": ["자금난", "경비원", "악취"]}, {"w": "기증", "p": "(명사)", "cat": "noun", "m": "хандивлах, бэлэглэн өгөх (үнэ төлбөргүй)", "k": "대가 없이 물건을 내어 줌", "s": "장기 기증에 서명한 사람이 늘었다.", "n": 2, "d": ["자금난", "경비원", "악취"]}, {"w": "기증", "p": "(명사)", "cat": "noun", "m": "хандивлах, бэлэглэн өгөх (үнэ төлбөргүй)", "k": "대가 없이 물건을 내어 줌", "s": "그림 한 점을 미술관에 기증했다.", "n": 3, "d": ["자금난", "경비원", "악취"]}, {"w": "짜다", "p": "(동사)", "cat": "verb", "m": "(төлөвлөгөө, хуваарь) зохион байгуулах, зохиох", "k": "계획이나 일정 등을 얽어 만들다", "s": "계획을 꼼꼼히 짜고 실행했다.", "n": 1, "d": ["쭈그리다", "망치다", "동사하다"]}, {"w": "짜다", "p": "(동사)", "cat": "verb", "m": "(төлөвлөгөө, хуваарь) зохион байгуулах, зохиох", "k": "계획이나 일정 등을 얽어 만들다", "s": "여행 일정을 짜는 데 시간이 걸렸다.", "n": 2, "d": ["쭈그리다", "망치다", "동사하다"]}, {"w": "짜다", "p": "(동사)", "cat": "verb", "m": "(төлөвлөгөө, хуваарь) зохион байгуулах, зохиох", "k": "계획이나 일정 등을 얽어 만들다", "s": "예산을 알맞게 짜서 지출을 줄였다.", "n": 3, "d": ["쭈그리다", "망치다", "동사하다"]}, {"w": "불량 청소년", "p": "(명사)", "cat": "noun", "m": "зан авир муутай өсвөр насныхан", "k": "행실이 좋지 못한 청소년", "s": "불량 청소년을 선도하는 활동을 했다.", "n": 1, "d": ["악취", "왕래", "현주소"]}, {"w": "불량 청소년", "p": "(명사)", "cat": "noun", "m": "зан авир муутай өсвөр насныхан", "k": "행실이 좋지 못한 청소년", "s": "불량 청소년도 관심과 사랑이 필요하다.", "n": 2, "d": ["악취", "왕래", "현주소"]}, {"w": "불량 청소년", "p": "(명사)", "cat": "noun", "m": "зан авир муутай өсвөр насныхан", "k": "행실이 좋지 못한 청소년", "s": "불량 청소년이라 낙인찍지 말아야 한다.", "n": 3, "d": ["악취", "왕래", "현주소"]}, {"w": "은둔형 외톨이", "p": "(명사)", "cat": "noun", "m": "гадагш гардаггүй ганцаардагч (хикикомори)", "k": "집에만 틀어박혀 사회와 어울리지 않는 사람", "s": "은둔형 외톨이가 사회 문제로 떠올랐다.", "n": 1, "d": ["왕래", "현주소", "산업화"]}, {"w": "은둔형 외톨이", "p": "(명사)", "cat": "noun", "m": "гадагш гардаггүй ганцаардагч (хикикомори)", "k": "집에만 틀어박혀 사회와 어울리지 않는 사람", "s": "은둔형 외톨이를 돕는 상담이 필요하다.", "n": 2, "d": ["왕래", "현주소", "산업화"]}, {"w": "은둔형 외톨이", "p": "(명사)", "cat": "noun", "m": "гадагш гардаггүй ганцаардагч (хикикомори)", "k": "집에만 틀어박혀 사회와 어울리지 않는 사람", "s": "그는 한동안 은둔형 외톨이로 지냈다.", "n": 3, "d": ["왕래", "현주소", "산업화"]}, {"w": "비혼모", "p": "(명사)", "cat": "noun", "m": "гэрлээгүй ганц бие эх", "k": "결혼하지 않고 아이를 키우는 어머니", "s": "비혼모를 위한 지원 제도가 마련됐다.", "n": 1, "d": ["현주소", "산업화", "분업화"]}, {"w": "비혼모", "p": "(명사)", "cat": "noun", "m": "гэрлээгүй ганц бие эх", "k": "결혼하지 않고 아이를 키우는 어머니", "s": "비혼모에 대한 편견이 줄고 있다.", "n": 2, "d": ["현주소", "산업화", "분업화"]}, {"w": "비혼모", "p": "(명사)", "cat": "noun", "m": "гэрлээгүй ганц бие эх", "k": "결혼하지 않고 아이를 키우는 어머니", "s": "비혼모도 당당하게 아이를 키운다.", "n": 3, "d": ["현주소", "산업화", "분업화"]}, {"w": "희망차다", "p": "(형용사)", "cat": "adj", "m": "найдвараар дүүрэн, ирээдүйтэй", "k": "희망에 가득 차 있다", "s": "새해를 희망차게 시작했다.", "n": 1, "d": ["수상하다", "훈훈하다", "무관하다"]}, {"w": "희망차다", "p": "(형용사)", "cat": "adj", "m": "найдвараар дүүрэн, ирээдүйтэй", "k": "희망에 가득 차 있다", "s": "그의 목소리는 희망차고 밝았다.", "n": 2, "d": ["수상하다", "훈훈하다", "무관하다"]}, {"w": "희망차다", "p": "(형용사)", "cat": "adj", "m": "найдвараар дүүрэн, ирээдүйтэй", "k": "희망에 가득 차 있다", "s": "아이들의 표정이 희망차다.", "n": 3, "d": ["수상하다", "훈훈하다", "무관하다"]}, {"w": "절실하다", "p": "(형용사)", "cat": "adj", "m": "тулгамдсан, яаралтай хэрэгцээтэй, чухал", "k": "매우 필요하고 절박하다", "s": "도움의 손길이 절실하다.", "n": 1, "d": ["훈훈하다", "무관하다", "희망차다"]}, {"w": "절실하다", "p": "(형용사)", "cat": "adj", "m": "тулгамдсан, яаралтай хэрэгцээтэй, чухал", "k": "매우 필요하고 절박하다", "s": "그에게는 지금 일자리가 절실했다.", "n": 2, "d": ["훈훈하다", "무관하다", "희망차다"]}, {"w": "절실하다", "p": "(형용사)", "cat": "adj", "m": "тулгамдсан, яаралтай хэрэгцээтэй, чухал", "k": "매우 필요하고 절박하다", "s": "절실한 마음으로 기도했다.", "n": 3, "d": ["훈훈하다", "무관하다", "희망차다"]}, {"w": "수상하다", "p": "(형용사)", "cat": "adj", "m": "сэжигтэй, эргэлзээтэй, хачирхалтай", "k": "언행이나 차림새가 이상하여 의심스럽다", "s": "수상한 사람이 주변을 서성거렸다.", "n": 1, "d": ["무관하다", "희망차다", "절실하다"]}, {"w": "수상하다", "p": "(형용사)", "cat": "adj", "m": "сэжигтэй, эргэлзээтэй, хачирхалтай", "k": "언행이나 차림새가 이상하여 의심스럽다", "s": "행동이 수상해 신고했다.", "n": 2, "d": ["무관하다", "희망차다", "절실하다"]}, {"w": "수상하다", "p": "(형용사)", "cat": "adj", "m": "сэжигтэй, эргэлзээтэй, хачирхалтай", "k": "언행이나 차림새가 이상하여 의심스럽다", "s": "수상한 냄새가 나서 확인했다.", "n": 3, "d": ["무관하다", "희망차다", "절실하다"]}, {"w": "화재 현장", "p": "(명사)", "cat": "noun", "m": "галын дүрэлзсэн газар (гал түймэр)", "k": "불이 난 곳", "s": "소방관이 화재 현장으로 달려갔다.", "n": 1, "d": ["익명", "삽", "자루"]}, {"w": "화재 현장", "p": "(명사)", "cat": "noun", "m": "галын дүрэлзсэн газар (гал түймэр)", "k": "불이 난 곳", "s": "화재 현장에서 사람들을 구조했다.", "n": 2, "d": ["익명", "삽", "자루"]}, {"w": "화재 현장", "p": "(명사)", "cat": "noun", "m": "галын дүрэлзсэн газар (гал түймэр)", "k": "불이 난 곳", "s": "화재 현장은 순식간에 아수라장이 됐다.", "n": 3, "d": ["익명", "삽", "자루"]}, {"w": "거액", "p": "(명사)", "cat": "noun", "m": "асар их мөнгө, том дүн", "k": "아주 많은 액수의 돈", "s": "한 시민이 거액을 기부했다.", "n": 1, "d": ["삽", "자루", "샛강"]}, {"w": "거액", "p": "(명사)", "cat": "noun", "m": "асар их мөнгө, том дүн", "k": "아주 많은 액수의 돈", "s": "거액의 성금이 모였다.", "n": 2, "d": ["삽", "자루", "샛강"]}, {"w": "거액", "p": "(명사)", "cat": "noun", "m": "асар их мөнгө, том дүн", "k": "아주 많은 액수의 돈", "s": "이름을 밝히지 않고 거액을 냈다.", "n": 3, "d": ["삽", "자루", "샛강"]}, {"w": "소속사", "p": "(명사)", "cat": "noun", "m": "харьяалагддаг компани (агентлаг)", "k": "사람이 딸려 있는 회사", "s": "그 배우의 소속사가 입장을 냈다.", "n": 1, "d": ["자루", "샛강", "반론"]}, {"w": "소속사", "p": "(명사)", "cat": "noun", "m": "харьяалагддаг компани (агентлаг)", "k": "사람이 딸려 있는 회사", "s": "소속사와 계약을 새로 맺었다.", "n": 2, "d": ["자루", "샛강", "반론"]}, {"w": "소속사", "p": "(명사)", "cat": "noun", "m": "харьяалагддаг компани (агентлаг)", "k": "사람이 딸려 있는 회사", "s": "소속사가 봉사 활동을 지원했다.", "n": 3, "d": ["자루", "샛강", "반론"]}, {"w": "자금난", "p": "(명사)", "cat": "noun", "m": "санхүүгийн хүндрэл, мөнгөний хомсдол", "k": "돈이 부족해 겪는 어려움", "s": "작은 회사가 자금난에 빠졌다.", "n": 1, "d": ["샛강", "반론", "군것질"]}, {"w": "자금난", "p": "(명사)", "cat": "noun", "m": "санхүүгийн хүндрэл, мөнгөний хомсдол", "k": "돈이 부족해 겪는 어려움", "s": "자금난으로 사업을 접을 뻔했다.", "n": 2, "d": ["샛강", "반론", "군것질"]}, {"w": "자금난", "p": "(명사)", "cat": "noun", "m": "санхүүгийн хүндрэл, мөнгөний хомсдол", "k": "돈이 부족해 겪는 어려움", "s": "자금난을 이겨 내려 애썼다.", "n": 3, "d": ["샛강", "반론", "군것질"]}, {"w": "흔쾌히", "p": "(부사)", "cat": "adv", "m": "дуртайяа, баяртайгаар, эргэлзэлгүй", "k": "기쁘고 시원스럽게", "s": "그는 부탁을 흔쾌히 들어주었다.", "n": 1, "d": ["금세", "고사하고", "쓸데없이"]}, {"w": "흔쾌히", "p": "(부사)", "cat": "adv", "m": "дуртайяа, баяртайгаар, эргэлзэлгүй", "k": "기쁘고 시원스럽게", "s": "흔쾌히 봉사에 나섰다.", "n": 2, "d": ["금세", "고사하고", "쓸데없이"]}, {"w": "흔쾌히", "p": "(부사)", "cat": "adv", "m": "дуртайяа, баяртайгаар, эргэлзэлгүй", "k": "기쁘고 시원스럽게", "s": "흔쾌히 기부금을 내놓았다.", "n": 3, "d": ["금세", "고사하고", "쓸데없이"]}, {"w": "경비원", "p": "(명사)", "cat": "noun", "m": "харуул, хамгаалагч", "k": "건물이나 시설을 지키는 사람", "s": "아파트 경비원이 친절하다.", "n": 1, "d": ["군것질", "결식아동", "소년 소녀 가장"]}, {"w": "경비원", "p": "(명사)", "cat": "noun", "m": "харуул, хамгаалагч", "k": "건물이나 시설을 지키는 사람", "s": "경비원이 밤새 건물을 지켰다.", "n": 2, "d": ["군것질", "결식아동", "소년 소녀 가장"]}, {"w": "경비원", "p": "(명사)", "cat": "noun", "m": "харуул, хамгаалагч", "k": "건물이나 시설을 지키는 사람", "s": "경비원에게 감사 인사를 전했다.", "n": 3, "d": ["군것질", "결식아동", "소년 소녀 가장"]}, {"w": "악취", "p": "(명사)", "cat": "noun", "m": "эвгүй үнэр, өмхий үнэр", "k": "나쁘고 역겨운 냄새", "s": "쓰레기에서 악취가 심했다.", "n": 1, "d": ["결식아동", "소년 소녀 가장", "모금"]}, {"w": "악취", "p": "(명사)", "cat": "noun", "m": "эвгүй үнэр, өмхий үнэр", "k": "나쁘고 역겨운 냄새", "s": "악취 때문에 창문을 닫았다.", "n": 2, "d": ["결식아동", "소년 소녀 가장", "모금"]}, {"w": "악취", "p": "(명사)", "cat": "noun", "m": "эвгүй үнэр, өмхий үнэр", "k": "나쁘고 역겨운 냄새", "s": "하수구에서 악취가 풍겼다.", "n": 3, "d": ["결식아동", "소년 소녀 가장", "모금"]}, {"w": "왕래", "p": "(명사)", "cat": "noun", "m": "ирж очих, харилцаа холбоо", "k": "가고 오고 함. 서로 오감", "s": "이웃과 왕래가 잦다.", "n": 1, "d": ["소년 소녀 가장", "모금", "바자회"]}, {"w": "왕래", "p": "(명사)", "cat": "noun", "m": "ирж очих, харилцаа холбоо", "k": "가고 오고 함. 서로 오감", "s": "두 나라 사이에 왕래가 늘었다.", "n": 2, "d": ["소년 소녀 가장", "모금", "바자회"]}, {"w": "왕래", "p": "(명사)", "cat": "noun", "m": "ирж очих, харилцаа холбоо", "k": "가고 오고 함. 서로 오감", "s": "한동안 왕래가 뜸했다.", "n": 3, "d": ["소년 소녀 가장", "모금", "바자회"]}, {"w": "현주소", "p": "(명사)", "cat": "noun", "m": "одоогийн хаяг; (зүйрлэл) өнөөгийн байдал", "k": "현재 살고 있는 곳; 지금의 형편", "s": "서류에 현주소를 적었다.", "n": 1, "d": ["모금", "바자회", "자선"]}, {"w": "현주소", "p": "(명사)", "cat": "noun", "m": "одоогийн хаяг; (зүйрлэл) өнөөгийн байдал", "k": "현재 살고 있는 곳; 지금의 형편", "s": "우리 사회의 현주소를 돌아보았다.", "n": 2, "d": ["모금", "바자회", "자선"]}, {"w": "현주소", "p": "(명사)", "cat": "noun", "m": "одоогийн хаяг; (зүйрлэл) өнөөгийн байдал", "k": "현재 살고 있는 곳; 지금의 형편", "s": "현주소가 바뀌어 다시 등록했다.", "n": 3, "d": ["모금", "바자회", "자선"]}, {"w": "팔을 걷어붙이다", "p": "(관용구)", "cat": "verb", "m": "ханцуй шамлах — идэвхтэй оролцох, зүтгэх", "k": "어떤 일에 적극적으로 나서다", "s": "그는 팔을 걷어붙이고 일을 도왔다.", "n": 1, "d": ["귀를 기울이다", "저물다", "쭈그리다"]}, {"w": "팔을 걷어붙이다", "p": "(관용구)", "cat": "verb", "m": "ханцуй шамлах — идэвхтэй оролцох, зүтгэх", "k": "어떤 일에 적극적으로 나서다", "s": "이웃들이 팔을 걷어붙이고 나섰다.", "n": 2, "d": ["귀를 기울이다", "저물다", "쭈그리다"]}, {"w": "팔을 걷어붙이다", "p": "(관용구)", "cat": "verb", "m": "ханцуй шамлах — идэвхтэй оролцох, зүтгэх", "k": "어떤 일에 적극적으로 나서다", "s": "봉사에 팔을 걷어붙이는 사람이 많았다.", "n": 3, "d": ["귀를 기울이다", "저물다", "쭈그리다"]}, {"w": "훈훈하다", "p": "(형용사)", "cat": "adj", "m": "дулаахан, сэтгэл дулаацам", "k": "날씨나 마음이 은근히 따뜻하다", "s": "훈훈한 미담이 사람들의 마음을 녹였다.", "n": 1, "d": ["수상하다", "무관하다", "희망차다"]}, {"w": "훈훈하다", "p": "(형용사)", "cat": "adj", "m": "дулаахан, сэтгэл дулаацам", "k": "날씨나 마음이 은근히 따뜻하다", "s": "방 안이 훈훈하게 데워졌다.", "n": 2, "d": ["수상하다", "무관하다", "희망차다"]}, {"w": "훈훈하다", "p": "(형용사)", "cat": "adj", "m": "дулаахан, сэтгэл дулаацам", "k": "날씨나 마음이 은근히 따뜻하다", "s": "작은 나눔이 훈훈하게 느껴졌다.", "n": 3, "d": ["수상하다", "무관하다", "희망차다"]}, {"w": "산업화", "p": "(명사)", "cat": "noun", "m": "аж үйлдвэржилт", "k": "산업이 발달하여 사회가 바뀌는 일", "s": "산업화로 도시가 빠르게 성장했다.", "n": 1, "d": ["구호품", "홍수", "수익금"]}, {"w": "산업화", "p": "(명사)", "cat": "noun", "m": "аж үйлдвэржилт", "k": "산업이 발달하여 사회가 바뀌는 일", "s": "산업화 과정에서 여러 문제가 생겼다.", "n": 2, "d": ["구호품", "홍수", "수익금"]}, {"w": "산업화", "p": "(명사)", "cat": "noun", "m": "аж үйлдвэржилт", "k": "산업이 발달하여 사회가 바뀌는 일", "s": "산업화 이후 생활이 크게 달라졌다.", "n": 3, "d": ["구호품", "홍수", "수익금"]}, {"w": "분업화", "p": "(명사)", "cat": "noun", "m": "хөдөлмөрийн хуваарь, ажлыг хуваан гүйцэтгэх", "k": "일을 나누어 맡아 하게 되는 일", "s": "공장에서 분업화가 이루어졌다.", "n": 1, "d": ["홍수", "수익금", "기증"]}, {"w": "분업화", "p": "(명사)", "cat": "noun", "m": "хөдөлмөрийн хуваарь, ажлыг хуваан гүйцэтгэх", "k": "일을 나누어 맡아 하게 되는 일", "s": "분업화로 생산 효율이 높아졌다.", "n": 2, "d": ["홍수", "수익금", "기증"]}, {"w": "분업화", "p": "(명사)", "cat": "noun", "m": "хөдөлмөрийн хуваарь, ажлыг хуваан гүйцэтгэх", "k": "일을 나누어 맡아 하게 되는 일", "s": "분업화된 작업 방식을 도입했다.", "n": 3, "d": ["홍수", "수익금", "기증"]}, {"w": "무관하다", "p": "(형용사)", "cat": "adj", "m": "хамааралгүй, холбоогүй", "k": "서로 아무 관계가 없다", "s": "그 일은 나와 무관하다.", "n": 1, "d": ["절실하다", "수상하다", "훈훈하다"]}, {"w": "무관하다", "p": "(형용사)", "cat": "adj", "m": "хамааралгүй, холбоогүй", "k": "서로 아무 관계가 없다", "s": "성별과 무관하게 기회를 주었다.", "n": 2, "d": ["절실하다", "수상하다", "훈훈하다"]}, {"w": "무관하다", "p": "(형용사)", "cat": "adj", "m": "хамааралгүй, холбоогүй", "k": "서로 아무 관계가 없다", "s": "나이와 무관한 우정을 나눴다.", "n": 3, "d": ["절실하다", "수상하다", "훈훈하다"]}, {"w": "친분", "p": "(명사)", "cat": "noun", "m": "дотно харилцаа, найрсаг холбоо", "k": "서로 친하게 지내는 정", "s": "오래전부터 친분이 두터웠다.", "n": 1, "d": ["기증", "불량 청소년", "은둔형 외톨이"]}, {"w": "친분", "p": "(명사)", "cat": "noun", "m": "дотно харилцаа, найрсаг холбоо", "k": "서로 친하게 지내는 정", "s": "일을 하며 친분을 쌓았다.", "n": 2, "d": ["기증", "불량 청소년", "은둔형 외톨이"]}, {"w": "친분", "p": "(명사)", "cat": "noun", "m": "дотно харилцаа, найрсаг холбоо", "k": "서로 친하게 지내는 정", "s": "친분이 있어 부탁하기 편했다.", "n": 3, "d": ["기증", "불량 청소년", "은둔형 외톨이"]}, {"w": "익명", "p": "(명사)", "cat": "noun", "m": "нэрээ нууцалсан, нэргүй", "k": "이름을 밝히지 않음", "s": "익명으로 성금을 보냈다.", "n": 1, "d": ["불량 청소년", "은둔형 외톨이", "비혼모"]}, {"w": "익명", "p": "(명사)", "cat": "noun", "m": "нэрээ нууцалсан, нэргүй", "k": "이름을 밝히지 않음", "s": "익명의 기부가 이어졌다.", "n": 2, "d": ["불량 청소년", "은둔형 외톨이", "비혼모"]}, {"w": "익명", "p": "(명사)", "cat": "noun", "m": "нэрээ нууцалсан, нэргүй", "k": "이름을 밝히지 않음", "s": "익명을 요구한 시민이 있었다.", "n": 3, "d": ["불량 청소년", "은둔형 외톨이", "비혼모"]}, {"w": "색안경을 끼고 보다", "p": "(관용구)", "cat": "verb", "m": "өнгөт шил зүүж харах — өрөөсгөл, урьдач үзэлтэйгээр харах", "k": "선입견이나 편견을 가지고 대하다", "s": "그를 색안경을 끼고 보는 사람이 있었다.", "n": 1, "d": ["팔을 걷어붙이다", "발 벗고 나서다", "귀를 기울이다"]}, {"w": "색안경을 끼고 보다", "p": "(관용구)", "cat": "verb", "m": "өнгөт шил зүүж харах — өрөөсгөл, урьдач үзэлтэйгээр харах", "k": "선입견이나 편견을 가지고 대하다", "s": "색안경을 끼고 보지 말고 있는 그대로 봐라.", "n": 2, "d": ["팔을 걷어붙이다", "발 벗고 나서다", "귀를 기울이다"]}, {"w": "색안경을 끼고 보다", "p": "(관용구)", "cat": "verb", "m": "өнгөт шил зүүж харах — өрөөсгөл, урьдач үзэлтэйгээр харах", "k": "선입견이나 편견을 가지고 대하다", "s": "편견으로 색안경을 끼고 보고 판단했다.", "n": 3, "d": ["팔을 걷어붙이다", "발 벗고 나서다", "귀를 기울이다"]}, {"w": "발 벗고 나서다", "p": "(관용구)", "cat": "verb", "m": "хөл нүцгэлэн урагшлах — идэвхтэй тусалж оролцох", "k": "어떤 일에 적극적으로 나서서 돕다", "s": "어려운 이웃을 위해 발 벗고 나서는 사람들이 있다.", "n": 1, "d": ["색안경을 끼고 보다", "귀를 기울이다", "저물다"]}, {"w": "발 벗고 나서다", "p": "(관용구)", "cat": "verb", "m": "хөл нүцгэлэн урагшлах — идэвхтэй тусалж оролцох", "k": "어떤 일에 적극적으로 나서서 돕다", "s": "그는 궂은일에도 발 벗고 나서서 도왔다.", "n": 2, "d": ["색안경을 끼고 보다", "귀를 기울이다", "저물다"]}, {"w": "발 벗고 나서다", "p": "(관용구)", "cat": "verb", "m": "хөл нүцгэлэн урагшлах — идэвхтэй тусалж оролцох", "k": "어떤 일에 적극적으로 나서서 돕다", "s": "모두가 발 벗고 나서고 나서야 일이 풀렸다.", "n": 3, "d": ["색안경을 끼고 보다", "귀를 기울이다", "저물다"]}, {"w": "귀를 기울이다", "p": "(관용구)", "cat": "verb", "m": "чих тавих — анхааралтай сонсох", "k": "남의 말이나 소리에 관심을 갖고 주의 깊게 듣다", "s": "작은 목소리에도 귀를 기울이는 태도가 필요하다.", "n": 1, "d": ["발 벗고 나서다", "저물다", "쭈그리다"]}, {"w": "귀를 기울이다", "p": "(관용구)", "cat": "verb", "m": "чих тавих — анхааралтай сонсох", "k": "남의 말이나 소리에 관심을 갖고 주의 깊게 듣다", "s": "그는 남의 말에 귀를 기울이고 공감했다.", "n": 2, "d": ["발 벗고 나서다", "저물다", "쭈그리다"]}, {"w": "귀를 기울이다", "p": "(관용구)", "cat": "verb", "m": "чих тавих — анхааралтай сонсох", "k": "남의 말이나 소리에 관심을 갖고 주의 깊게 듣다", "s": "아이의 고민에 귀를 기울이며 들어 주었다.", "n": 3, "d": ["발 벗고 나서다", "저물다", "쭈그리다"]}, {"w": "저물다", "p": "(동사)", "cat": "verb", "m": "үдэшлэх, харанхуйлах; (жил) дуусах", "k": "해가 져서 어두워지다. 한 해나 계절이 끝나 가다", "s": "해가 저물어 어두워졌다.", "n": 1, "d": ["귀를 기울이다", "쭈그리다", "망치다"]}, {"w": "저물다", "p": "(동사)", "cat": "verb", "m": "үдэшлэх, харанхуйлах; (жил) дуусах", "k": "해가 져서 어두워지다. 한 해나 계절이 끝나 가다", "s": "한 해가 저물고 새해가 다가왔다.", "n": 2, "d": ["귀를 기울이다", "쭈그리다", "망치다"]}, {"w": "저물다", "p": "(동사)", "cat": "verb", "m": "үдэшлэх, харанхуйлах; (жил) дуусах", "k": "해가 져서 어두워지다. 한 해나 계절이 끝나 가다", "s": "날이 저물기 전에 서둘렀다.", "n": 3, "d": ["귀를 기울이다", "쭈그리다", "망치다"]}, {"w": "삽", "p": "(명사)", "cat": "noun", "m": "хүрз", "k": "흙을 파거나 뜨는 데 쓰는 도구", "s": "삽으로 땅을 팠다.", "n": 1, "d": ["소속사", "자금난", "경비원"]}, {"w": "삽", "p": "(명사)", "cat": "noun", "m": "хүрз", "k": "흙을 파거나 뜨는 데 쓰는 도구", "s": "삽 한 자루를 챙겨 나갔다.", "n": 2, "d": ["소속사", "자금난", "경비원"]}, {"w": "삽", "p": "(명사)", "cat": "noun", "m": "хүрз", "k": "흙을 파거나 뜨는 데 쓰는 도구", "s": "쌓인 눈을 삽으로 치웠다.", "n": 3, "d": ["소속사", "자금난", "경비원"]}, {"w": "쭈그리다", "p": "(동사)", "cat": "verb", "m": "сууж бөхийх, тахийж суух", "k": "몸을 잔뜩 굽혀 작게 만들다", "s": "그는 길가에 쭈그리고 앉았다.", "n": 1, "d": ["망치다", "동사하다", "마음이 굴뚝같다"]}, {"w": "쭈그리다", "p": "(동사)", "cat": "verb", "m": "сууж бөхийх, тахийж суух", "k": "몸을 잔뜩 굽혀 작게 만들다", "s": "아이가 쭈그리고 앉아 개미를 구경했다.", "n": 2, "d": ["망치다", "동사하다", "마음이 굴뚝같다"]}, {"w": "쭈그리다", "p": "(동사)", "cat": "verb", "m": "сууж бөхийх, тахийж суух", "k": "몸을 잔뜩 굽혀 작게 만들다", "s": "오래 쭈그리고 있으면 다리가 저리다.", "n": 3, "d": ["망치다", "동사하다", "마음이 굴뚝같다"]}, {"w": "자루", "p": "(명사)", "cat": "noun", "m": "уут, шуудай (эсвэл бариул)", "k": "물건을 담는 큰 주머니", "s": "곡식을 자루에 가득 담았다.", "n": 1, "d": ["경비원", "악취", "왕래"]}, {"w": "자루", "p": "(명사)", "cat": "noun", "m": "уут, шуудай (эсвэл бариул)", "k": "물건을 담는 큰 주머니", "s": "무거운 자루를 어깨에 멨다.", "n": 2, "d": ["경비원", "악취", "왕래"]}, {"w": "자루", "p": "(명사)", "cat": "noun", "m": "уут, шуудай (эсвэл бариул)", "k": "물건을 담는 큰 주머니", "s": "빈 자루 몇 개를 준비했다.", "n": 3, "d": ["경비원", "악취", "왕래"]}, {"w": "샛강", "p": "(명사)", "cat": "noun", "m": "салаа гол, жижиг горхи", "k": "큰 강에서 갈라져 나온 작은 강", "s": "샛강에서 물고기를 잡았다.", "n": 1, "d": ["악취", "왕래", "현주소"]}, {"w": "샛강", "p": "(명사)", "cat": "noun", "m": "салаа гол, жижиг горхи", "k": "큰 강에서 갈라져 나온 작은 강", "s": "샛강 물이 맑게 흘렀다.", "n": 2, "d": ["악취", "왕래", "현주소"]}, {"w": "샛강", "p": "(명사)", "cat": "noun", "m": "салаа гол, жижиг горхи", "k": "큰 강에서 갈라져 나온 작은 강", "s": "샛강을 따라 산책을 했다.", "n": 3, "d": ["악취", "왕래", "현주소"]}];
+
+const TOTAL=VOCAB.length;
+
+const STORAGE_KEY='ewha4-je9-status-v1';
+let status={};
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)status=JSON.parse(raw)||{};}catch(e){status={};}
+function saveStatus(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(status));}catch(e){}}
+let deck=[...VOCAB], fcIdx=0, fcFlipped=false;
+let fcSetFilter='all', fcSearchTerm='';
+let qDeck=[], qIdx=0, qScore=0, qAns=false;
+let fillDeck=[], fillIdx=0, fillCorrect=0, fillAns=false;
+let lFilt='all', lSearch='';
+
+function gst(w){return status[w]||'new';}
+function sst(w,s){status[w]=s;saveStatus();updStats();}
+function updStats(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  const uk=Object.values(status).filter(v=>v==='unknown').length;
+  document.getElementById('s-kn').textContent=kn;
+  document.getElementById('s-uk').textContent=uk;
+  document.getElementById('s-pct').textContent=Math.round(kn/TOTAL*100)+'%';
+  const rev=kn+uk;
+  document.getElementById('prog-txt').textContent=rev+'/'+TOTAL;
+  document.getElementById('pfill').style.width=(rev/TOTAL*100)+'%';
+}
+function shuf(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// ---- Text-to-Speech (Korean) ----
+function enc(s){return encodeURIComponent(s).replace(/'/g,'%27');}
+let koVoice=null, ttsOK=('speechSynthesis' in window);
+function pickVoice(){
+  if(!ttsOK)return;
+  try{const vs=window.speechSynthesis.getVoices()||[];
+    koVoice=vs.find(v=>v.lang==='ko-KR')||vs.find(v=>(v.lang||'').toLowerCase().indexOf('ko')===0)||null;
+  }catch(e){}
+}
+if(ttsOK){pickVoice();try{window.speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+function speak(text,ev){
+  if(ev&&ev.stopPropagation)ev.stopPropagation();
+  if(!ttsOK||!text)return;
+  try{window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ko-KR'; if(koVoice)u.voice=koVoice; u.rate=0.9; u.pitch=1.0;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakEnc(e64,ev){speak(decodeURIComponent(e64),ev);}
+function speakWord(ev){if(deck[fcIdx])speak(deck[fcIdx].word,ev);}
+function speakQWord(ev){if(qDeck[qIdx])speak(qDeck[qIdx].word,ev);}
+function speakFillSent(ev){if(fillDeck[fillIdx])speak(fillDeck[fillIdx].s,ev);}
+
+function goTab(t,el){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  ['card','quiz','fill','list'].forEach(id=>document.getElementById('pg-'+id).classList.toggle('hidden',id!==t));
+  if(t==='quiz') startQ();
+  if(t==='fill') startFill();
+  if(t==='list') renderList();
+}
+
+function rebuildDeck(){
+  let base;
+  if(fcSetFilter==='s1') base=VOCAB.filter(v=>v.set===3);
+  else if(fcSetFilter==='s2') base=VOCAB.filter(v=>v.set===4);
+  else if(fcSetFilter==='uk') base=VOCAB.filter(v=>gst(v.word)==='unknown');
+  else base=[...VOCAB];
+  const t=fcSearchTerm;
+  if(t) base=base.filter(v=>v.word.toLowerCase().includes(t)||v.mongolian.toLowerCase().includes(t)||v.korean_def.toLowerCase().includes(t));
+  deck=base; fcIdx=0;
+  document.getElementById('fc-done').classList.remove('on');
+  showFC();
+}
+function setDeck(f,btn){
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  fcSetFilter=f;
+  rebuildDeck();
+}
+function fcSearch(v){
+  fcSearchTerm=v.toLowerCase().trim();
+  document.getElementById('fc-search-clear').classList.toggle('on',fcSearchTerm.length>0);
+  rebuildDeck();
+}
+function clearFcSearch(){
+  fcSearchTerm='';
+  document.getElementById('fc-search').value='';
+  document.getElementById('fc-search-clear').classList.remove('on');
+  rebuildDeck();
+}
+function showFC(){
+  document.getElementById('fc-done').classList.remove('on');
+  const emptyEl=document.getElementById('fc-empty');
+  const sceneEl=document.querySelector('.scene');
+  const btnsEl=document.getElementById('fc-btns');
+  const navEl=document.getElementById('fc-nav');
+  if(!deck.length){
+    emptyEl.style.display='flex'; sceneEl.style.display='none';
+    btnsEl.style.display='none'; navEl.style.display='none';
+    document.getElementById('fc-cnt').textContent='/ 0';
+    const inp=document.getElementById('fc-num-input');
+    if(inp){inp.value='';inp.max=0;}
+    const filt=document.querySelector('.fc-set.on');
+    if(fcSearchTerm){
+      document.getElementById('fc-empty-txt').textContent='"'+fcSearchTerm+'" хайлтад үг олдсонгүй';
+    } else if(filt&&filt.textContent==='Мэдэхгүй'){
+      document.getElementById('fc-empty-txt').textContent='Мэдэхгүй үг байхгүй байна. Карт дээр ✗ тэмдэглэнэ үү';
+    } else {
+      document.getElementById('fc-empty-txt').textContent='Үг олдсонгүй';
+    }
+    return;
+  }
+  emptyEl.style.display='none'; sceneEl.style.display='';
+  navEl.style.display='';
+  if(fcIdx>=deck.length){showFCDone();return;}
+  const d=deck[fcIdx];
+  fcFlipped=false;
+  document.getElementById('fc-card').classList.remove('flip');
+  document.getElementById('fc-w').textContent=d.word;
+  document.getElementById('fc-p').textContent=d.pos;
+  document.getElementById('bk-m').textContent=d.mongolian;
+  document.getElementById('bk-h').innerHTML=d.hanja.replace(/\n/g,'<br>');
+  document.getElementById('bk-k').textContent=d.korean_def;
+  const sentences = SENTS[d.word] || [d.example];
+  function escReg2(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function highlightWord(sent, word){
+    let targets = [word];
+    if(word.includes(' ')){
+      targets = word.split(' ').filter(p=>p.length>1);
+    }
+    let result = sent;
+    for(const w of targets){
+      let stem=w;
+      if(w.endsWith('하다')) stem=w.slice(0,-2);
+      else if(w.endsWith('되다')) stem=w.slice(0,-2);
+      else if(w.endsWith('이다')) stem=w.slice(0,-2);
+      else if(w.length>1 && w.endsWith('다')) stem=w.slice(0,-1);
+      const esc=escReg2(stem);
+      const reg=new RegExp(esc+'[가-힣]*','g');
+      if(reg.test(result)){
+        result=result.replace(new RegExp(esc+'[가-힣]*','g'), m=>`<span class="hl">${m}</span>`);
+        break;
+      }
+    }
+    return result;
+  }
+  const exHtml = sentences.map((s,i)=>
+    `<div class="ex-sent-item"><button class="spk" onclick="speakEnc('${enc(s)}',event)" aria-label="өгүүлбэр сонсох">🔊</button><span class="ex-sent-num">${i+1}</span><span class="ex-sent-txt">${highlightWord(s, d.word)}</span></div>`
+  ).join('');
+  document.getElementById('bk-e').innerHTML=exHtml;
+  document.getElementById('fc-cnt').textContent='/ '+deck.length;
+  document.getElementById('fc-btns').style.display='none';
+  document.getElementById('fc-prev').disabled=fcIdx===0;
+  document.getElementById('fc-next').disabled=fcIdx===deck.length-1;
+  const inp=document.getElementById('fc-num-input');
+  if(inp){inp.value=fcIdx+1;inp.max=deck.length;}
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-card').classList.toggle('flip',fcFlipped);
+  if(fcFlipped) document.getElementById('fc-btns').style.display='flex';
+}
+function markFC(ok){sst(deck[fcIdx].word,ok?'known':'unknown');nextFC();}
+function nextFC(){if(fcIdx<deck.length-1){fcIdx++;showFC();}else showFCDone();}
+function prevFC(){if(fcIdx>0){fcIdx--;showFC();}}
+function shuffleFC(){deck=shuf(deck);fcIdx=0;showFC();}
+function jumpToCard(val){
+  const n=parseInt(val);
+  if(isNaN(n)||n<1||!deck.length) return;
+  fcIdx=Math.min(n,deck.length)-1;
+  document.getElementById('fc-card').classList.remove('flip');
+  fcFlipped=false;
+  document.getElementById('fc-btns').style.display='none';
+  showFC();
+}
+function showFCDone(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  document.getElementById('fc-done-s').textContent=TOTAL+' үгнээс '+kn+' үгийг мэдэж байна ('+Math.round(kn/TOTAL*100)+'%). Мэдэхгүй үгсийг давтаарай!';
+  document.getElementById('fc-done').classList.add('on');
+}
+function restartFC(){
+  fcSetFilter='all'; fcSearchTerm='';
+  document.getElementById('fc-search').value='';
+  document.getElementById('fc-search-clear').classList.remove('on');
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  document.querySelector('.fc-set').classList.add('on');
+  deck=[...VOCAB];fcIdx=0;
+  document.getElementById('fc-done').classList.remove('on');showFC();
+}
+
+function startQ(){
+  qDeck=shuf([...VOCAB]);qIdx=0;qScore=0;qAns=false;
+  document.getElementById('q-done').classList.remove('on');
+  document.getElementById('qbox').style.display='';
+  document.getElementById('q-opts').style.display='';
+  showQ();
+}
+function showQ(){
+  if(qIdx>=qDeck.length){
+    document.getElementById('qbox').style.display='none';
+    document.getElementById('q-opts').style.display='none';
+    document.getElementById('q-next').classList.remove('on');
+    document.getElementById('q-expl').classList.remove('on');
+    document.getElementById('q-done-s').textContent=qDeck.length+'개 중 '+qScore+'개 정답! ('+Math.round(qScore/qDeck.length*100)+'%) '+(qScore>=qDeck.length*.8?'🌟 훌륭해요!':qScore>=qDeck.length*.6?'👍 잘했어요!':'💪 더 연습해봐요!');
+    document.getElementById('q-done').classList.add('on');
+    return;
+  }
+  qAns=false;
+  document.getElementById('qpf').style.width=(qIdx/qDeck.length*100)+'%';
+  const c=qDeck[qIdx];
+  document.getElementById('q-w').textContent=c.word;
+  document.getElementById('q-p').textContent=c.pos;
+  document.getElementById('q-expl').classList.remove('on');
+  document.getElementById('q-next').classList.remove('on');
+  const pool=shuf(VOCAB.filter(v=>v.word!==c.word)).slice(0,3);
+  const opts=shuf([...pool,c]);
+  document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="qopt" onclick="ansQ('${encodeURIComponent(o.word)}','${encodeURIComponent(c.word)}',this)">${o.mongolian}</button>`).join('');
+}
+function ansQ(cho64,cor64,el){
+  if(qAns)return; qAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  if(cho===cor){el.classList.add('ok');qScore++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.qopt').forEach(b=>{if(b.textContent.trim()===VOCAB.find(v=>v.word===cor).mongolian)b.classList.add('ok');});}
+  const d=VOCAB.find(v=>v.word===cor);
+  document.getElementById('q-expl').innerHTML='<b>'+d.word+'</b> '+d.pos+' — '+d.korean_def+'<br><i>'+d.example+'</i>';
+  document.getElementById('q-expl').classList.add('on');
+  document.getElementById('q-next').classList.add('on');
+}
+function qNext(){qIdx++;showQ();}
+
+function startFill(){
+  fillDeck=shuf([...FILL_RAW]).slice(0,30);
+  fillIdx=0;fillCorrect=0;fillAns=false;
+  document.getElementById('fill-done').classList.remove('on');
+  document.getElementById('fill-q').style.display='';
+  document.getElementById('fill-restart').classList.remove('on');
+  showFill();
+}
+function showFill(){
+  if(fillIdx>=fillDeck.length){
+    document.getElementById('fill-q').style.display='none';
+    document.getElementById('fill-restart').classList.add('on');
+    document.getElementById('fill-done-s').textContent=fillDeck.length+'개 문제 중 '+fillCorrect+'개 정답! ('+Math.round(fillCorrect/fillDeck.length*100)+'%) '+(fillCorrect>=fillDeck.length*.8?'🌟 훌륭해요!':fillCorrect>=fillDeck.length*.6?'👍 잘했어요!':'💪 더 연습하세요!');
+    document.getElementById('fill-done').classList.add('on');
+    return;
+  }
+  fillAns=false;
+  const item=fillDeck[fillIdx];
+  document.getElementById('fill-ptxt').textContent=(fillIdx+1)+' / '+fillDeck.length;
+  document.getElementById('fill-sc').textContent='✓ '+fillCorrect+' / '+fillIdx;
+  document.getElementById('fill-next').style.display='none';
+  document.getElementById('fill-hint').classList.remove('on');
+  const catLabel={'noun':'명사류','verb':'동사류','adj':'형용사류','adv':'부사류','det':'관형사류'}[item.cat]||item.cat;
+  document.getElementById('fill-meta').innerHTML='<span class="fill-pos">'+item.p+'</span><span class="fill-cat-badge">'+catLabel+' 중에서</span><span class="fill-num">'+item.n+'/3번째</span>';
+  const sent=item.s;
+  function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function findAndBlank(word,sentence){
+    let stem=word;
+    if(word.endsWith('하다')) stem=word.slice(0,-2);
+    else if(word.endsWith('되다')) stem=word.slice(0,-2);
+    else if(word.endsWith('이다')) stem=word.slice(0,-2);
+    else if(word.endsWith('다')) stem=word.slice(0,-1);
+    const escStem=escReg(stem);
+    const reg=new RegExp(escStem+'[가-힣]*');
+    const m=sentence.match(reg);
+    if(m&&m[0].length>=stem.length&&m[0].length<=word.length+8){
+      return {form:m[0],display:sentence.replace(reg,'<span class="blank" id="bl">______</span>')};
+    }
+    const bi=sentence.indexOf(word);
+    if(bi>=0){
+      let ei=bi+word.length;
+      while(ei<sentence.length&&/[가-힣]/.test(sentence[ei])&&ei-bi<word.length+6) ei++;
+      return {form:sentence.slice(bi,ei),display:sentence.slice(0,bi)+'<span class="blank" id="bl">______</span>'+sentence.slice(ei)};
+    }
+    return {form:word,display:'<span class="blank" id="bl">______</span> — '+sentence};
+  }
+  const {form:foundForm,display:displaySent}=findAndBlank(item.w,sent);
+  document.getElementById('fill-q').dataset.form=foundForm;
+  document.getElementById('fill-sent').innerHTML=displaySent;
+  document.getElementById('fill-hint').innerHTML='💡 뜻: <b>'+item.k+'</b><br>🇲🇳 '+item.m;
+  const opts=shuf([item.w,...item.d.slice(0,3)]);
+  document.getElementById('fill-ch').innerHTML=opts.map(o=>`<button class="fill-ch" onclick="ansFill('${encodeURIComponent(o)}','${encodeURIComponent(item.w)}',this)">${o}</button>`).join('');
+}
+function ansFill(cho64,cor64,el){
+  if(fillAns)return; fillAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.fill-ch').forEach(b=>b.disabled=true);
+  const bl=document.getElementById('bl');
+  const actualForm=document.getElementById('fill-q').dataset.form||cor;
+  if(cho===cor){el.classList.add('ok');fillCorrect++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.fill-ch').forEach(b=>{if(b.textContent===cor)b.classList.add('ok');});}
+  if(bl){bl.textContent=actualForm;bl.classList.add('rev');}
+  document.getElementById('fill-hint').classList.add('on');
+  document.getElementById('fill-next').style.display='block';
+}
+function showHint(){document.getElementById('fill-hint').classList.add('on');}
+function nextFill(){fillIdx++;showFill();}
+
+function onSrch(v){lSearch=v.toLowerCase().trim();renderList();}
+function listFilt(f,btn){
+  lFilt=f;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderList();
+}
+function renderList(){
+  let items=VOCAB;
+  if(lFilt==='known') items=items.filter(v=>gst(v.word)==='known');
+  else if(lFilt==='unknown') items=items.filter(v=>gst(v.word)==='unknown');
+  else if(lFilt==='new') items=items.filter(v=>gst(v.word)==='new');
+  else if(lFilt==='s1') items=items.filter(v=>v.set===3);
+  else if(lFilt==='s2') items=items.filter(v=>v.set===4);
+  if(lSearch) items=items.filter(v=>v.word.toLowerCase().includes(lSearch)||v.mongolian.toLowerCase().includes(lSearch)||v.korean_def.toLowerCase().includes(lSearch));
+  document.getElementById('wlist').innerHTML=items.map(d=>{
+    const s=gst(d.word);
+    const cls=s==='known'?'known':s==='unknown'?'unknown':'';
+    const icon=s==='known'?'✓':s==='unknown'?'✗':'';
+    const ws=SENTS[d.word]||[];
+    const exHtml=ws.map((sent,i)=>`<div class="ex-item"><div class="ex-num">${i+1}번째 예문 <button class="spk" onclick="speakEnc('${enc(sent)}',event)" aria-label="өгүүлбэр сонсох">🔊</button></div><div class="ex-sent">${sent}</div></div>`).join('');
+    const safeId='wi_'+d.word.replace(/[^a-zA-Z0-9가-힣]/g,'_');
+    return `<div class="wi ${cls}" id="${safeId}">
+      <div class="wi-head" onclick="toggleWI('${safeId}')">
+        <div class="wi-wc"><div class="wi-word">${d.word} <button class="spk" onclick="speakEnc('${enc(d.word)}',event)" aria-label="дуудлага сонсох">🔊</button></div><div class="wi-pos">${d.pos}</div></div>
+        <div class="wi-ic"><div class="wi-mong">${d.mongolian}</div><div class="wi-kdef">${d.korean_def}</div></div>
+        <div class="wi-st ${cls}" onclick="event.stopPropagation();cycleWI('${encodeURIComponent(d.word)}',this)">${icon}</div>
+      </div>
+      <div class="wi-body">
+        <div class="wi-hanja">📖 ${d.hanja.replace(/\n/g,'<br>')}</div>
+        <div class="ex-list">${exHtml}</div>
+      </div>
+    </div>`;
+  }).join('')||'<div style="text-align:center;padding:2rem;color:var(--muted)">Тохирох үг олдсонгүй</div>';
+}
+function toggleWI(id){
+  const wi=document.getElementById(id);
+  const isOpen=wi.classList.contains('open');
+  document.querySelectorAll('.wi.open').forEach(w=>w.classList.remove('open'));
+  if(!isOpen) wi.classList.add('open');
+}
+function cycleWI(w64,iconEl){
+  const w=decodeURIComponent(w64);
+  const s=gst(w), next=s==='new'?'known':s==='known'?'unknown':'new';
+  sst(w,next);
+  const cls=next==='known'?'known':next==='unknown'?'unknown':'';
+  iconEl.className='wi-st '+(cls||'');
+  iconEl.textContent=next==='known'?'✓':next==='unknown'?'✗':'';
+  const wi=iconEl.closest('.wi');
+  wi.className='wi '+(cls||'');
+}
+
+function resetProgress(){
+  if(!confirm('Бүх тэмдэглэгээ (мэдэх / мэдэхгүй) устах болно. Үргэлжлүүлэх үү?')) return;
+  status={};saveStatus();updStats();renderList();
+  if(fcSetFilter==='uk') rebuildDeck();
+}
+
+showFC();
+updStats();
+
+// ---- PWA: service worker + install prompt ----
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('service-worker.js').catch(()=>{});});
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();deferredPrompt=e;
+  const b=document.getElementById('installBtn');if(b)b.style.display='inline-flex';
+});
+function doInstall(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;const b=document.getElementById('installBtn');if(b)b.style.display='none';});
+}
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.style.display='none';});</script>
+</body>
+</html>
